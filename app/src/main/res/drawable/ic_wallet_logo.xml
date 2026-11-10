@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- 1. KHUNG KHIÊN BẢO VỆ PHÍA SAU -->
+    <!-- Viền ngoài của khiên -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 50,12 C 68,16 83,23 88,27 C 88,58 75,79 50,91 C 25,79 12,58 12,27 C 17,23 32,16 50,12 Z" />
+
+    <!-- Lớp nền phía trong khiên -->
+    <path
+        android:fillColor="#1A508B"
+        android:pathData="M 50,17 C 65,20 78,26 82,30 C 82,55 70,73 50,84 C 30,73 18,55 18,30 C 22,26 35,20 50,17 Z" />
+
+    <!-- 2. CÁC TỜ TIỀN PHÍA TRÊN VÍ -->
+    <!-- Tờ tiền bên trái -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 38,20 L 52,14 L 59,38 L 45,44 Z" />
+    <path
+        android:fillColor="#1A508B"
+        android:pathData="M 41,23 L 49,18 L 54,36 L 46,40 Z" />
+
+    <!-- Tờ tiền bên phải -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 50,16 L 68,12 L 76,40 L 58,44 Z" />
+    <path
+        android:fillColor="#1A508B"
+        android:pathData="M 53,19 L 65,15 L 71,37 L 59,40 Z" />
+    <!-- Vòng tròn mệnh giá trên tờ tiền -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 60,28 A 3.5,3.5 0 1 0 67,28 A 3.5,3.5 0 1 0 60,28 Z" />
+
+    <!-- 3. CHIẾC VÍ BẢO VỆ PHÍA TRƯỚC -->
+    <!-- Thân ví chính (Viền trắng) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 32,38 L 70,38 C 73,38 75,40 75,43 L 75,70 C 75,73 73,75 70,75 L 32,75 C 29,75 27,73 27,70 L 27,43 C 27,40 29,38 32,38 Z" />
+
+    <!-- Nếp gấp nắp ví -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 30,42 L 32,36 L 70,36 C 74,36 77,39 77,43 L 77,48 L 30,48 Z" />
+
+    <!-- Khoảng ruột thân ví (Màu nền) -->
+    <path
+        android:fillColor="#1A508B"
+        android:pathData="M 34,44 L 68,44 C 70,44 71,45 71,47 L 71,69 C 71,71 70,72 68,72 L 34,72 C 32,72 31,71 31,69 L 31,47 C 31,45 32,44 34,44 Z" />
+
+    <!-- 4. KHÓA CÚC BẤM VÍ (BÊN PHẢI) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 60,51 L 72,51 C 75,51 77,53 77,56 L 77,61 C 77,64 75,66 72,66 L 60,66 C 58,66 57,64 57,61 L 57,56 C 57,53 58,51 60,51 Z" />
+
+    <!-- Lỗ/Nút tròn của cúc bấm -->
+    <path
+        android:fillColor="#1A508B"
+        android:pathData="M 67,58.5 A 2,2 0 1 0 71,58.5 A 2,2 0 1 0 67,58.5 Z" />
+</vector>
