@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         // Chờ 2 giây rồi tự động chuyển sang LoginActivity
         new Handler().postDelayed(() -> {
-            Intent intent = new Intent(MainActivity.this, DangNhap.class);
+            Intent intent = new Intent(MainActivity.this, com.example.quanlytaichinhcanhan.activity.HomeActivity.class);
             startActivity(intent);
             finish();
         }, 2000);

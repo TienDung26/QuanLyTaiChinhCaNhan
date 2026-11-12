@@ -25,6 +25,25 @@
             android:name=".DangNhap"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
+
+        <!-- Màn hình chính có thanh điều hướng + module Quản lý danh mục -->
+        <activity
+            android:name=".activity.HomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.AddEditCategoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.CategoryDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.CategoryStatisticsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.CategoryBudgetActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
