@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.quanlytaichinhcanhan.R;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
+import com.example.quanlytaichinhcanhan.fragment.CaiDat;
 import com.example.quanlytaichinhcanhan.fragment.CategoryListFragment;
 import com.example.quanlytaichinhcanhan.fragment.PlaceholderFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -33,7 +34,7 @@ public class HomeActivity extends AppCompatActivity {
             } else if (id == R.id.nav_bao_cao) {
                 f = new ReportFragment();
             } else if (id == R.id.nav_cai_dat) {
-                f = PlaceholderFragment.newInstance("Cài đặt");
+                f = new CaiDat();
             } else {
                 f = PlaceholderFragment.newInstance("Trang chủ");
             }

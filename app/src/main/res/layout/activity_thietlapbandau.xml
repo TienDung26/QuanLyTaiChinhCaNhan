@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/thietlap"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="32dp"
+        android:gravity="center">
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Thiết lập ban đầu"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:gravity="center"
+            android:layout_marginEnd="40dp"/>
+    </LinearLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tiền tệ"
+        android:textColor="#333333"
+        android:textSize="20dp"
+        android:layout_marginBottom="8dp"/>
+    <Spinner
+        android:id="@+id/spinnerCurrency"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@android:drawable/editbox_background"
+        android:layout_marginBottom="16dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tên ví"
+        android:textSize="20dp"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
+    <EditText
+        android:id="@+id/etxtWalletName"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@android:drawable/editbox_background"
+        android:hint="Ví chính"
+        android:paddingHorizontal="16dp"
+        android:layout_marginBottom="16dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Số dư ban đầu"
+        android:textColor="#333333"
+        android:textSize="20dp"
+        android:layout_marginBottom="8dp"/>
+    <EditText
+        android:id="@+id/etxtInitialBalance"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@android:drawable/editbox_background"
+        android:hint="Nhập số dư ban đầu"
+        android:inputType="numberDecimal"
+        android:paddingHorizontal="16dp"
+        android:layout_marginBottom="32dp"/>
+    <Button
+        android:id="@+id/btnCompleteSetup"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:backgroundTint="#2563EB"
+        android:text="Hoàn tất thiết lập"
+        android:textColor="#FFFFFF"
+        android:textSize="16dp"
+        android:textStyle="bold"/>
+</LinearLayout>
