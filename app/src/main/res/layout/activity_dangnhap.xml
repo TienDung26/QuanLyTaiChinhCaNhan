@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/ic_wallet_logo" />
+
+    <TextView
+        android:id="@+id/txtDangnhap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="Đăng Nhập"
+        android:textColor="#1E293B"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etxtEmail"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="16dp"
+        android:hint="Nhập Email"
+        android:paddingHorizontal="16dp"
+        android:background="@android:drawable/editbox_background"
+        android:inputType="text|textEmailAddress" />
+
+    <EditText
+        android:id="@+id/etxtPass"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="24dp"
+        android:hint="Nhập Mật Khẩu"
+        android:paddingHorizontal="16dp"
+        android:background="@android:drawable/editbox_background"
+        android:inputType="textPassword" />
+    <TextView
+        android:id="@+id/tvForgotPassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quên mật khẩu"
+        android:textColor="#2563EB"
+        android:layout_marginBottom="16dp"
+        android:layout_gravity="end"
+        android:textSize="14sp"/>
+    <Button
+        android:onClick="XuLyDangNhap"
+        android:id="@+id/btnDangnhap"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:backgroundTint="#2563EB"
+        android:text="ĐĂNG NHẬP"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:onClick="XuLyVanTay"
+        android:id="@+id/btnVantay"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:src="@drawable/vantay"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Xác thực Vân tay "/>
+    <TextView
+        android:id="@+id/tvGoToRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Chưa có tài khoản? Đăng ký ngay"
+        android:textColor="#2563EB"
+        android:layout_marginTop="24dp"
+        android:textSize="14sp" />
+</LinearLayout>
