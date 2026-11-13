@@ -10,6 +10,7 @@ import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 import com.example.quanlytaichinhcanhan.fragment.CategoryListFragment;
 import com.example.quanlytaichinhcanhan.fragment.PlaceholderFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.example.quanlytaichinhcanhan.fragment.ReportFragment;
 
 // Màn hình chính có thanh điều hướng 5 mục
 public class HomeActivity extends AppCompatActivity {
@@ -30,7 +31,7 @@ public class HomeActivity extends AppCompatActivity {
             } else if (id == R.id.nav_ke_hoach) {
                 f = PlaceholderFragment.newInstance("Kế hoạch");
             } else if (id == R.id.nav_bao_cao) {
-                f = PlaceholderFragment.newInstance("Báo cáo");
+                f = new ReportFragment();
             } else if (id == R.id.nav_cai_dat) {
                 f = PlaceholderFragment.newInstance("Cài đặt");
             } else {
