@@ -19,7 +19,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.List;
 
-// Giao diện 5: Thống kê của 1 danh mục (biểu đồ cột ngang)
 public class CategoryStatisticsActivity extends AppCompatActivity {
 
     private CategoryDao dao;

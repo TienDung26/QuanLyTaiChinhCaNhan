@@ -17,10 +17,8 @@ import com.example.quanlytaichinhcanhan.model.Transaction;
 import com.example.quanlytaichinhcanhan.util.Utils;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
-// Giao diện 4: Chi tiết giao dịch (BottomSheet, không phải Activity riêng)
 public class TransactionDetailBottomSheet extends BottomSheetDialogFragment {
 
-    // Activity chứa bottom sheet implement interface này để biết khi có thay đổi
     public interface OnChangedListener {
         void onDaThayDoi();
     }
@@ -64,9 +62,6 @@ public class TransactionDetailBottomSheet extends BottomSheetDialogFragment {
                 .setText(t.ghiChu == null || t.ghiChu.isEmpty() ? "Không có" : t.ghiChu);
 
         v.findViewById(R.id.btnSua).setOnClickListener(x -> {
-            // Project chưa có màn hình sửa giao dịch.
-            // Khi có, mở nó ở đây: startActivity(new Intent(..., SuaGiaoDichActivity.class)
-            //                          .putExtra("giao_dich_id", t.id));
             Toast.makeText(requireContext(), "Chưa có màn hình sửa giao dịch",
                     Toast.LENGTH_SHORT).show();
         });

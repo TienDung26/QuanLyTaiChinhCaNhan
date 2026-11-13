@@ -27,8 +27,6 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-// Giao diện 2: Thêm / Sửa danh mục (dùng chung 1 Activity)
-// Không có extra EXTRA_ID => Thêm. Có EXTRA_ID => Sửa danh mục đó.
 public class AddEditCategoryActivity extends AppCompatActivity {
 
     private static final String[] ICONS = {"🍜", "🏠", "🚗", "🛒", "🎮", "💊", "☕", "💰",
@@ -92,18 +90,17 @@ public class AddEditCategoryActivity extends AppCompatActivity {
             chonChip(cgIcon, dangSua.bieuTuong);
             chonChip(cgMau, dangSua.mauSac);
 
-            // Đã có giao dịch / danh mục con thì không cho đổi loại (tránh sai dữ liệu)
             if (dao.lyDoKhongXoa(editId) != null) {
                 rbThu.setEnabled(false);
                 rbChi.setEnabled(false);
                 tvGhiChuLoai.setVisibility(View.VISIBLE);
             }
-            // Danh mục đang là cha của danh mục khác thì không được làm con
+
             if (dao.coDanhMucCon(editId)) layoutCha.setVisibility(View.GONE);
         }
 
         napDanhSachCha(layLoai(), dangSua == null ? 0 : dangSua.chaId);
-        // Đổi loại thì nạp lại danh sách cha (cha phải cùng loại)
+
         rgLoai.setOnCheckedChangeListener((g, id) -> napDanhSachCha(layLoai(), 0));
 
         btnLuu.setOnClickListener(v -> luu());
@@ -159,7 +156,7 @@ public class AddEditCategoryActivity extends AppCompatActivity {
         return v.getTag().toString();
     }
 
-    // Nạp Spinner "Danh mục cha": các danh mục gốc cùng loại (trừ chính nó)
+    // Nạp Spinner "Danh mục cha": các danh mục gốc cùng loại
     private void napDanhSachCha(String loai, long chonId) {
         List<Category> ds = dao.getDanhMucCha(loai, editId > 0 ? editId : 0);
         chaIds.clear();
