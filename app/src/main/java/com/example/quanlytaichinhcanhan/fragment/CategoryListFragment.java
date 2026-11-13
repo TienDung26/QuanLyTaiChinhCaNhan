@@ -27,7 +27,6 @@ import com.google.android.material.chip.ChipGroup;
 
 import java.util.List;
 
-// Giao diện 1: Danh sách danh mục (nằm trong mục "Danh mục" của thanh điều hướng)
 public class CategoryListFragment extends Fragment implements CategoryAdapter.Listener {
 
     private CategoryDao dao;

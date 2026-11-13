@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-// Màn hình tạm cho các mục chưa làm (Trang chủ, Kế hoạch, Báo cáo, Cài đặt)
 public class PlaceholderFragment extends Fragment {
 
     public static PlaceholderFragment newInstance(String ten) {

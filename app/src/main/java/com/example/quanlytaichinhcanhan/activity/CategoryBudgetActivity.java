@@ -19,7 +19,6 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-// Giao diện 6: Ngân sách THÁNG HIỆN TẠI của 1 danh mục (bảng NGAN_SACH)
 public class CategoryBudgetActivity extends AppCompatActivity {
 
     private CategoryDao dao;

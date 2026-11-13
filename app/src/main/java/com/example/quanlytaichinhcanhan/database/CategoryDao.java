@@ -15,15 +15,8 @@ import com.example.quanlytaichinhcanhan.util.Utils;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Chứa toàn bộ câu SQL của module Quản lý danh mục.
- * Dùng lại DatabaseHelper có sẵn, KHÔNG thay đổi cấu trúc database.
- * Bảng dùng: DANH_MUC, GIAO_DICH, NGAN_SACH, VI.
- */
 public class CategoryDao {
 
-    // Chưa có đăng nhập thật nên tạm dùng người dùng demo (nguoi_dung_id = 1).
-    // Khi có đăng nhập thì chỉ cần sửa lại chỗ này.
     public static final long USER_ID = 1;
 
     private final DatabaseHelper helper;
@@ -48,17 +41,11 @@ public class CategoryDao {
         }
     }
 
-    // Điều kiện "giao dịch thuộc danh mục này HOẶC các danh mục con của nó".
-    // Cần 3 tham số: nguoi_dung_id, danh_muc_id, danh_muc_id
     private static final String NHOM =
             "(SELECT c.danh_muc_id FROM DANH_MUC c " +
                     "WHERE c.nguoi_dung_id = ? AND (c.danh_muc_id = ? OR c.danh_muc_cha_id = ?))";
 
-    // =====================================================================
     // DANH MỤC
-    // =====================================================================
-
-    // Câu SELECT chung: thông tin danh mục + tên cha + tổng tiền
     private List<Category> truyVan(String them, String... thamSo) {
         String sql =
                 "SELECT d.danh_muc_id, d.ten_danh_muc, d.loai_danh_muc, d.bieu_tuong, " +
@@ -103,8 +90,6 @@ public class CategoryDao {
         return ds;
     }
 
-    // loai = null -> tất cả; "THU" / "CHI" -> lọc theo loai_danh_muc
-    // tuKhoa: tìm theo tên (không phân biệt hoa thường, không cần gõ dấu)
     public List<Category> getDanhSach(String loai, String tuKhoa) {
         List<Category> ds = (loai == null)
                 ? truyVan("")
@@ -185,9 +170,6 @@ public class CategoryDao {
                 "nguoi_dung_id = ? AND danh_muc_id = ?", args(USER_ID, id)) > 0;
     }
 
-    // null = xóa được; khác null = lý do không xóa được.
-    // GIAO_DICH và DANH_MUC (danh mục con) tham chiếu tới DANH_MUC mà không có
-    // ON DELETE nên DB sẽ chặn xóa -> ta kiểm tra trước và gợi ý dùng "Ẩn".
     public String lyDoKhongXoa(long id) {
         int gd = dem("SELECT COUNT(*) FROM GIAO_DICH WHERE nguoi_dung_id = ? " +
                 "AND danh_muc_id = ?", USER_ID, id);
@@ -213,8 +195,6 @@ public class CategoryDao {
             {"Chi tiêu khác", "CHI", "📦", "#9E9E9E"}
     };
 
-    // Tạo danh mục mặc định cho 1 người dùng mới. GỌI NGAY SAU KHI ĐĂNG KÝ THÀNH CÔNG.
-    // Chỉ tạo khi người đó chưa có danh mục nào; trả về true nếu đã tạo.
     public boolean taoDanhMucMacDinh(long nguoiDungId) {
         if (dem("SELECT COUNT(*) FROM DANH_MUC WHERE nguoi_dung_id = ?", nguoiDungId) > 0) {
             return false;
@@ -263,10 +243,7 @@ public class CategoryDao {
         }
     }
 
-    // =====================================================================
     // GIAO DỊCH THEO DANH MỤC
-    // =====================================================================
-
     private static final String SELECT_GD =
             "SELECT g.giao_dich_id, g.so_tien, g.ngay_giao_dich, IFNULL(g.tieu_de, ''), " +
                     "IFNULL(g.ghi_chu, ''), g.danh_muc_id, IFNULL(d.ten_danh_muc, ''), " +
@@ -336,11 +313,7 @@ public class CategoryDao {
         return new long[]{0, 0};
     }
 
-    // =====================================================================
     // THỐNG KÊ
-    // =====================================================================
-
-    // Có danh mục con -> chia theo danh mục con; không có -> chia theo tiêu đề giao dịch
     public List<ThongKeItem> thongKe(Category c, String tu, String den) {
         List<ThongKeItem> ds = new ArrayList<>();
         if (coDanhMucCon(c.id)) {
@@ -382,11 +355,8 @@ public class CategoryDao {
         return ds;
     }
 
-    // =====================================================================
-    // NGÂN SÁCH (bảng NGAN_SACH)
-    // =====================================================================
-
-    // Ngân sách của danh mục cho đúng khoảng [tu, den] (ở đây là 1 tháng)
+    // NGÂN SÁCH
+    // Ngân sách của danh mục cho đúng khoảng [tu, den]
     public Budget getNganSach(long danhMucId, String tu, String den) {
         String sql = "SELECT ngan_sach_id, han_muc, nguong_canh_bao, bat_canh_bao " +
                 "FROM NGAN_SACH WHERE nguoi_dung_id = ? AND danh_muc_id = ? " +

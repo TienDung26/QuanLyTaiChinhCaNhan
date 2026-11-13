@@ -22,8 +22,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.List;
 
-// Giao diện 3: Chi tiết danh mục
-// Nhận danh_muc_id qua Intent (Category.EXTRA_ID), chỉ hiện giao dịch của danh mục đó.
 public class CategoryDetailActivity extends AppCompatActivity
         implements TransactionDetailBottomSheet.OnChangedListener {
 
@@ -101,7 +99,7 @@ public class CategoryDetailActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
-        if (danhMucId > 0) taiDuLieu();   // tải lại khi quay về từ màn ngân sách...
+        if (danhMucId > 0) taiDuLieu();
     }
 
     @Override
@@ -146,7 +144,7 @@ public class CategoryDetailActivity extends AppCompatActivity
         hienCanhBao();
     }
 
-    // Cảnh báo ngân sách THÁNG NÀY (không phụ thuộc bộ lọc thời gian)
+    // Cảnh báo ngân sách THÁNG NÀY
     private void hienCanhBao() {
         tvCanhBao.setVisibility(View.GONE);
         if (!danhMuc.laChi()) return;

@@ -17,7 +17,6 @@ import com.example.quanlytaichinhcanhan.util.Utils;
 import java.util.ArrayList;
 import java.util.List;
 
-// Mỗi dòng là 1 thanh ngang: tên, số tiền, % so với tổng (đây chính là "biểu đồ cột")
 public class ThongKeAdapter extends RecyclerView.Adapter<ThongKeAdapter.VH> {
 
     private final List<ThongKeItem> ds = new ArrayList<>();

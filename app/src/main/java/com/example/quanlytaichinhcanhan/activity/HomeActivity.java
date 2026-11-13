@@ -21,7 +21,6 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        // TẠM THỜI: chưa có đăng nhập thật nên nạp dữ liệu mẫu (chỉ nạp khi DB chưa có tài khoản)
         new DatabaseHelper(this).insertSampleData();
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
@@ -45,7 +44,6 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         });
 
-        // Lần đầu mở app thì chọn "Trang chủ"
         if (savedInstanceState == null) {
             nav.setSelectedItemId(R.id.nav_trang_chu);
         }
