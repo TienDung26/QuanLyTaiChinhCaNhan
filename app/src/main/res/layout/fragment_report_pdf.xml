@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F9F8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/pdfBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:text="‹"
+                android:textSize="32sp"
+                android:textColor="#222222"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Xuất báo cáo PDF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#222222" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Thời gian báo cáo"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:id="@+id/pdfFromDate"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="#E8F3EE"
+                android:gravity="center"
+                android:text="01/11/2026"
+                android:textSize="15sp"
+                android:textColor="#168564"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/pdfToDate"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="#E8F3EE"
+                android:gravity="center"
+                android:text="30/11/2026"
+                android:textSize="15sp"
+                android:textColor="#168564"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Chọn nội dung báo cáo"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <CheckBox
+            android:id="@+id/pdfCheckOverview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tổng quan thu chi"
+            android:textColor="#222222"
+            android:buttonTint="#168564"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/pdfCheckCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Thống kê chi tiêu theo danh mục"
+            android:textColor="#222222"
+            android:buttonTint="#168564"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/pdfCheckTransactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Danh sách giao dịch"
+            android:textColor="#222222"
+            android:buttonTint="#168564"
+            android:checked="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Nội dung xem trước"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <TextView
+            android:id="@+id/pdfPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="180dp"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:padding="15dp"
+            android:text="Đang tải báo cáo..."
+            android:textSize="13sp"
+            android:textColor="#333333"
+            android:lineSpacingExtra="5dp" />
+
+        <Button
+            android:id="@+id/pdfRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="Cập nhật xem trước"
+            android:textAllCaps="false"
+            android:backgroundTint="#E8F3EE"
+            android:textColor="#168564" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Tên file PDF"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/pdfFileName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Ví dụ: BaoCao_11_2026.pdf"
+            android:singleLine="true"
+            android:textSize="15sp"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/pdfSave"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            android:text="Lưu file PDF"
+            android:textAllCaps="false"
+            android:backgroundTint="#168564"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</ScrollView>

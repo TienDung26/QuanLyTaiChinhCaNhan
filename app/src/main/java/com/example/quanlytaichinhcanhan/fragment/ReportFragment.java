@@ -1,4 +1,3 @@
-
 package com.example.quanlytaichinhcanhan.fragment;
 
 import android.app.DatePickerDialog;
@@ -71,25 +70,90 @@ public class ReportFragment extends Fragment {
         root.findViewById(R.id.txtReportMonth)
                 .setOnClickListener(v -> chonThang());
 
+
         root.findViewById(R.id.btnOverviewDetail)
-                .setOnClickListener(v ->
-                        thongBao("Xem tổng quan chi tiết"));
+                .setOnClickListener(v -> {
+
+                    ReportOverviewFragment fragment =
+                            ReportOverviewFragment.newInstance(
+                                    thang.get(Calendar.YEAR),
+                                    thang.get(Calendar.MONTH)
+                            );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainer, fragment)
+                            .addToBackStack(null)
+                            .commit();
+                });
+
 
         root.findViewById(R.id.btnChartDetail)
-                .setOnClickListener(v ->
-                        thongBao("Xem biểu đồ chi tiết"));
+                .setOnClickListener(v -> {
+
+                    ReportChartFragment fragment =
+                            ReportChartFragment.newInstance(
+                                    thang.get(Calendar.YEAR),
+                                    thang.get(Calendar.MONTH)
+                            );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainer, fragment)
+                            .addToBackStack(null)
+                            .commit();
+                });
+
 
         root.findViewById(R.id.btnCategoryDetail)
-                .setOnClickListener(v ->
-                        thongBao("Xem thống kê danh mục chi tiết"));
+                .setOnClickListener(v -> {
+
+                    ReportCategoryFragment fragment =
+                            ReportCategoryFragment.newInstance(
+                                    thang.get(Calendar.YEAR),
+                                    thang.get(Calendar.MONTH)
+                            );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainer, fragment)
+                            .addToBackStack(null)
+                            .commit();
+                });
+
 
         root.findViewById(R.id.btnExportPdf)
-                .setOnClickListener(v ->
-                        thongBao("Chức năng xuất PDF sẽ làm sau"));
+                .setOnClickListener(v -> {
+
+                    ReportPdfFragment fragment =
+                            ReportPdfFragment.newInstance(
+                                    thang.get(Calendar.YEAR),
+                                    thang.get(Calendar.MONTH)
+                            );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainer, fragment)
+                            .addToBackStack(null)
+                            .commit();
+                });
+
 
         root.findViewById(R.id.btnExportExcel)
-                .setOnClickListener(v ->
-                        thongBao("Chức năng xuất Excel sẽ làm sau"));
+                .setOnClickListener(v -> {
+
+                    ReportExcelFragment fragment =
+                            ReportExcelFragment.newInstance(
+                                    thang.get(Calendar.YEAR),
+                                    thang.get(Calendar.MONTH)
+                            );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainer, fragment)
+                            .addToBackStack(null)
+                            .commit();
+                });
     }
 
     @Override
