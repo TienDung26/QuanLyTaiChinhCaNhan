@@ -48,7 +48,9 @@ public class SessionManager {
     }
     // Đăng xuất
     public void logoutUser() {
-        editor.clear();
+        editor.remove(KEY_IS_LOGGED_IN);
+        editor.remove(KEY_USER_ID);
+        editor.remove(KEY_FULL_NAME);
         editor.apply();
     }
 }
