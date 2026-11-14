@@ -46,7 +46,7 @@ public class CaiDat extends Fragment {
     private void addViews(View view) {
         // Ánh xạ cácView từ file XML thông qua biến view
         btnBack = view.findViewById(R.id.btnBack);
-        // Vì đã chuyển thành Fragment nằm trong BottomNav, nút Back có thể ẩn đi hoặc chuyển về trang chủ tùy ý bạn
+        // Vì đã chuyển thành Fragment nằm trong BottomNav, nút Back có thể ẩn đi hoặc chuyển về trang chủ
         btnBack.setVisibility(View.GONE);
 
         tvProfileEmail = view.findViewById(R.id.tvProfileEmail);
@@ -54,7 +54,12 @@ public class CaiDat extends Fragment {
         tvAccountInfo = view.findViewById(R.id.tvAccountInfo);
         tvWalletInfo = view.findViewById(R.id.tvWalletInfo);
         btnEditProfile = view.findViewById(R.id.btnEditProfile);
-
+        btnEditProfile.setOnClickListener(v->{
+            requireActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragmentContainer, new ChinhSuaThongTin())
+                    .addToBackStack(null) // Giúp bấm nút Back quay lại được trang cũ
+                    .commit();
+        });
         btnLogout = view.findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
             Intent intent = new Intent(requireActivity(), DangNhap.class);
