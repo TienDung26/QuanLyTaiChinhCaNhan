@@ -21,7 +21,7 @@ import com.example.quanlytaichinhcanhan.R;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 
 public class DangKy extends AppCompatActivity {
-    EditText etxtFullName, etxtEmail, etxtRegPass;
+    EditText etxtFullName, etxtEmail, etxtRegPass, etxtBackPass;
     CheckBox cbTerms;
     Button btnDangKy;
     ImageButton btnBack, btnFaceId;
@@ -38,6 +38,7 @@ public class DangKy extends AppCompatActivity {
         etxtFullName = findViewById(R.id.etxtFullName);
         etxtEmail = findViewById(R.id.etxtEmail);
         etxtRegPass = findViewById(R.id.etxtRegPass);
+        etxtBackPass = findViewById(R.id.etxtBackPass);
         cbTerms = findViewById(R.id.cbTerms);
         btnDangKy = findViewById(R.id.btnDangKy);
         btnBack = findViewById(R.id.btnBack);
@@ -54,9 +55,15 @@ public class DangKy extends AppCompatActivity {
             String fullName = etxtFullName.getText().toString().trim();
             String email = etxtEmail.getText().toString().trim();
             String pass = etxtRegPass.getText().toString().trim();
+            String backpass = etxtBackPass.getText().toString().trim();
             //kiểm tra xem đã nhập đầy đủ thông tin chưa
             if (fullName.isEmpty() || email.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(DangKy.this, "Vui lòng nhập đầy đủ thông tin!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if(!pass.equals(backpass)){
+                Toast.makeText(this, "Mật khẩu xác nhận không khớp!", Toast.LENGTH_SHORT).show();
+                etxtBackPass.requestFocus();
                 return;
             }
             //kiểm tra xem đã tích chọn đồng ý điều khoản chưa

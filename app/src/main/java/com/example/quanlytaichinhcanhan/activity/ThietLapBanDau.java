@@ -26,7 +26,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public class ThietLapBanDau extends AppCompatActivity {
-    Spinner spinnerCurrency;
+    Spinner spinnerWalletType;
     EditText etxtWalletName, etxtInitialBalance;
     Button btnCompleteSetup;
     ImageButton btnBack;
@@ -41,25 +41,25 @@ public class ThietLapBanDau extends AppCompatActivity {
         initEvents();
     }
     private void addView() {
-        spinnerCurrency = findViewById(R.id.spinnerCurrency);
         etxtWalletName = findViewById(R.id.etxtWalletName);
         etxtInitialBalance = findViewById(R.id.etxtInitialBalance);
         btnCompleteSetup = findViewById(R.id.btnCompleteSetup);
+        spinnerWalletType = findViewById(R.id.spinnerWalletType);
         btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v->{
             Intent intent = new Intent(ThietLapBanDau.this, DangNhap.class);
             startActivity(intent);
             finish();
         });
-        String[] currencies = {"VNĐ(đ)", "USD($)", "EUR"};
+        String[] currencies = {"Tiền mặt", "Tài khoản ngân hàng", "Khác"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, currencies);
-        spinnerCurrency.setAdapter(adapter);
+        spinnerWalletType.setAdapter(adapter);
     }
     private void initEvents() {
         btnCompleteSetup.setOnClickListener(v->{
             String walletName = etxtWalletName.getText().toString().trim();
             String balanceStr = etxtInitialBalance.getText().toString().trim();
-            String currency = spinnerCurrency.getSelectedItem().toString();
+            String selectedTypeStr = spinnerWalletType.getSelectedItem().toString();
             if(walletName.isEmpty()||balanceStr.isEmpty()){
                 Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin ví!", Toast.LENGTH_SHORT).show();
                 return;
@@ -67,6 +67,12 @@ public class ThietLapBanDau extends AppCompatActivity {
             if(nguoiDungId ==-1){
                 Toast.makeText(this, "Không tìm thấy người dùng", Toast.LENGTH_SHORT).show();
                 return;
+            }
+            String loaiVi ="TIEN_MAT";
+            if(selectedTypeStr.contains("ngân hàng")){
+                loaiVi="NGAN_HANG";
+            }else if(selectedTypeStr.contains("Khác")){
+                loaiVi = "Khác";
             }
             //xử lý chuỗi spinner thành mã tiền tệ
             long initialBalance = Long.parseLong(balanceStr);
@@ -84,7 +90,7 @@ public class ThietLapBanDau extends AppCompatActivity {
             ContentValues values = new ContentValues();
             values.put("nguoi_dung_id",nguoiDungId);
             values.put("ten_vi",walletName);
-            values.put("loai_vi","TIEN_MAT");
+            values.put("loai_vi",loaiVi);
             values.put("so_du_ban_dau",initialBalance);
             values.put("da_an", 0);
             values.put("ngay_tao",currentDate);
