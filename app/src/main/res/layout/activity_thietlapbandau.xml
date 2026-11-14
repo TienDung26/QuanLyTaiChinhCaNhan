@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="30dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,19 +31,6 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tiền tệ"
-        android:textColor="#333333"
-        android:textSize="20dp"
-        android:layout_marginBottom="8dp"/>
-    <Spinner
-        android:id="@+id/spinnerCurrency"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="@android:drawable/editbox_background"
-        android:layout_marginBottom="16dp"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:text="Tên ví"
         android:textSize="20dp"
         android:textColor="#333333"
@@ -55,6 +42,19 @@
         android:background="@android:drawable/editbox_background"
         android:hint="Ví chính"
         android:paddingHorizontal="16dp"
+        android:layout_marginBottom="16dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Loại ví"
+        android:textSize="20dp"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
+    <Spinner
+        android:id="@+id/spinnerWalletType"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@android:drawable/editbox_background"
         android:layout_marginBottom="16dp"/>
     <TextView
         android:layout_width="wrap_content"
