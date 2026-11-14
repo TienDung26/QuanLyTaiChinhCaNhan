@@ -6,6 +6,10 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 
+import androidx.annotation.NonNull;
+
+import com.example.quanlytaichinhcanhan.model.NguoiDung;
+import com.example.quanlytaichinhcanhan.activity.SessionManager;
 import com.example.quanlytaichinhcanhan.model.Budget;
 import com.example.quanlytaichinhcanhan.model.Category;
 import com.example.quanlytaichinhcanhan.model.ThongKeItem;
@@ -16,13 +20,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CategoryDao {
-
-    public static final long USER_ID = 1;
-
+    private final long USER_ID;
     private final DatabaseHelper helper;
 
     public CategoryDao(Context context) {
         helper = new DatabaseHelper(context.getApplicationContext());
+        NguoiDung user = new SessionManager(context).getUserDetails();
+        USER_ID = user == null ? -1 : user.getNguoiDungId();
     }
 
     private SQLiteDatabase db() {

@@ -1,4 +1,3 @@
-
 package com.example.quanlytaichinhcanhan.database;
 
 import android.content.Context;
@@ -14,23 +13,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         super(context, DB_NAME, null, DB_VERSION);
     }
 
-    // Mo CSDL de doc va ghi
     public SQLiteDatabase openDatabase() {
         return getWritableDatabase();
     }
 
-    // Bat kiem tra khoa ngoai
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
         db.setForeignKeyConstraintsEnabled(true);
     }
 
-    // Tu dong tao 9 bang khi CSDL chua ton tai
     @Override
     public void onCreate(SQLiteDatabase db) {
-
-        // 1. NGUOI_DUNG
         db.execSQL(
                 "CREATE TABLE NGUOI_DUNG (" +
                         "nguoi_dung_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -44,7 +38,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 2. VI
         db.execSQL(
                 "CREATE TABLE VI (" +
                         "vi_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -62,7 +55,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 3. DANH_MUC
         db.execSQL(
                 "CREATE TABLE DANH_MUC (" +
                         "danh_muc_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -85,7 +77,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 4. GIAO_DICH
         db.execSQL(
                 "CREATE TABLE GIAO_DICH (" +
                         "giao_dich_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -123,7 +114,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 5. NGAN_SACH
         db.execSQL(
                 "CREATE TABLE NGAN_SACH (" +
                         "ngan_sach_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -145,7 +135,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 6. MUC_TIEU
         db.execSQL(
                 "CREATE TABLE MUC_TIEU (" +
                         "muc_tieu_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -169,7 +158,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 7. DONG_GOP_MUC_TIEU
         db.execSQL(
                 "CREATE TABLE DONG_GOP_MUC_TIEU (" +
                         "dong_gop_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -183,7 +171,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 8. THONG_BAO
         db.execSQL(
                 "CREATE TABLE THONG_BAO (" +
                         "thong_bao_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -205,7 +192,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // 9. CAI_DAT
         db.execSQL(
                 "CREATE TABLE CAI_DAT (" +
                         "nguoi_dung_id INTEGER NOT NULL, " +
@@ -218,7 +204,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ")"
         );
 
-        // INDEX: Tang toc truy van
         db.execSQL(
                 "CREATE INDEX idx_vi_user " +
                         "ON VI(nguoi_dung_id)"
@@ -283,6 +268,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "CREATE INDEX idx_thong_bao_muc_tieu " +
                         "ON THONG_BAO(nguoi_dung_id,muc_tieu_id)"
         );
+
+        insertSampleData(db);
     }
 
     @Override
@@ -290,94 +277,112 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             SQLiteDatabase db,
             int oldVersion,
             int newVersion) {
-
-        // Chua co migration o phien ban 1.
-        // Khi nang cap can viet lenh giu du lieu.
-        // Tuyet doi khong DROP TABLE tuy tien.
         throw new IllegalStateException(
                 "Chua ho tro nang cap database tu " +
                         oldVersion + " len " + newVersion
         );
     }
 
-    public void insertSampleData() {
-        SQLiteDatabase db = getWritableDatabase();
+    private void insertSampleData(SQLiteDatabase db) {
+        db.execSQL(
+                "INSERT INTO NGUOI_DUNG " +
+                        "(nguoi_dung_id,email,mat_khau_hash,ho_ten) VALUES " +
+                        "(1,'demo@example.com','123456','Tài khoản dùng thử')"
+        );
 
-        db.beginTransaction();
-        try {
-            // Chi them khi database chua co tai khoan
-            try (android.database.Cursor cursor = db.rawQuery(
-                    "SELECT COUNT(*) FROM NGUOI_DUNG", null)) {
-                if (cursor.moveToFirst() && cursor.getInt(0) > 0) {
-                    db.setTransactionSuccessful();
-                    return;
-                }
-            }
+        db.execSQL(
+                "INSERT INTO VI " +
+                        "(vi_id,nguoi_dung_id,ten_vi,loai_vi,so_du_ban_dau) VALUES " +
+                        "(1,1,'Tiền mặt','TIEN_MAT',2500000)," +
+                        "(2,1,'Ngân hàng','NGAN_HANG',8000000)," +
+                        "(3,1,'Ví điện tử','KHAC',1000000)"
+        );
 
-            // Tai khoan mau (khong dung de dang nhap that)
-            db.execSQL(
-                    "INSERT INTO NGUOI_DUNG " +
-                            "(nguoi_dung_id,email,mat_khau_hash,ho_ten) VALUES " +
-                            "(1,'demo@example.com','DEMO_ONLY','Tai khoan demo')"
-            );
+        db.execSQL(
+                "INSERT INTO DANH_MUC " +
+                        "(danh_muc_id,nguoi_dung_id,ten_danh_muc,loai_danh_muc) VALUES " +
+                        "(1,1,'Lương','THU')," +
+                        "(2,1,'Thưởng','THU')," +
+                        "(3,1,'Ăn uống','CHI')," +
+                        "(4,1,'Thực phẩm','CHI')," +
+                        "(5,1,'Đi lại','CHI')," +
+                        "(6,1,'Mua sắm','CHI')," +
+                        "(7,1,'Tiền nhà','CHI')," +
+                        "(8,1,'Giải trí','CHI')"
+        );
 
-            // Hai vi
-            db.execSQL(
-                    "INSERT INTO VI " +
-                            "(vi_id,nguoi_dung_id,ten_vi,loai_vi,so_du_ban_dau) VALUES " +
-                            "(1,1,'Tien mat','TIEN_MAT',2450000)," +
-                            "(2,1,'Ngan hang','NGAN_HANG',5730000)"
-            );
+        db.execSQL(
+                "INSERT INTO GIAO_DICH " +
+                        "(nguoi_dung_id,vi_id,danh_muc_id,loai_giao_dich," +
+                        "so_tien,ngay_giao_dich,tieu_de) VALUES " +
+                        "(1,2,1,'THU',8000000,date('now','localtime','start of month'),'Lương')," +
+                        "(1,2,2,'THU',1000000,date('now','localtime','-5 days'),'Thưởng')," +
+                        "(1,1,2,'THU',500000,date('now','localtime'),'Làm thêm')," +
+                        "(1,1,3,'CHI',120000,date('now','localtime','-1 day'),'Ăn trưa')," +
+                        "(1,1,3,'CHI',180000,date('now','localtime','-6 days'),'Ăn tối')," +
+                        "(1,1,4,'CHI',250000,date('now','localtime','-2 days'),'Đi chợ')," +
+                        "(1,3,5,'CHI',150000,date('now','localtime','-3 days'),'Di chuyển')," +
+                        "(1,2,6,'CHI',500000,date('now','localtime','-7 days'),'Mua quần áo')," +
+                        "(1,2,7,'CHI',2000000,date('now','localtime','start of month'),'Tiền thuê nhà')," +
+                        "(1,1,8,'CHI',300000,date('now','localtime'),'Xem phim')," +
+                        "(1,2,1,'THU',7000000,date('now','localtime','start of month','-10 days'),'Lương tháng trước')," +
+                        "(1,1,3,'CHI',200000,date('now','localtime','start of month','-5 days'),'Ăn uống tháng trước')"
+        );
 
-            // Danh muc
-            db.execSQL(
-                    "INSERT INTO DANH_MUC " +
-                            "(danh_muc_id,nguoi_dung_id,ten_danh_muc,loai_danh_muc) VALUES " +
-                            "(1,1,'Luong','THU')," +
-                            "(2,1,'Thu nhap khac','THU')," +
-                            "(3,1,'An uong','CHI')," +
-                            "(4,1,'Mua sam','CHI')," +
-                            "(5,1,'Di lai','CHI')," +
-                            "(6,1,'Tien nha','CHI')"
-            );
+        db.execSQL(
+                "INSERT INTO GIAO_DICH " +
+                        "(nguoi_dung_id,vi_id,vi_dich_id,loai_giao_dich," +
+                        "so_tien,ngay_giao_dich,tieu_de) VALUES " +
+                        "(1,2,1,'CHUYEN',600000,date('now','localtime'),'Chuyển sang tiền mặt')"
+        );
 
-            // Thu nhap
-            db.execSQL(
-                    "INSERT INTO GIAO_DICH " +
-                            "(nguoi_dung_id,vi_id,danh_muc_id,loai_giao_dich," +
-                            "so_tien,ngay_giao_dich,tieu_de) VALUES " +
-                            "(1,2,1,'THU',6000000,'2026-11-01','Luong')," +
-                            "(1,1,2,'THU',500000,'2026-11-03','Lam them')," +
-                            "(1,1,2,'THU',300000,'2026-11-05','Ban do')," +
-                            "(1,1,2,'THU',400000,'2026-11-08','Thu nhap khac')," +
-                            "(1,1,2,'THU',350000,'2026-11-12','Thu nhap khac')," +
-                            "(1,1,2,'THU',250000,'2026-11-15','Thu nhap khac')," +
-                            "(1,1,2,'THU',400000,'2026-11-20','Thu nhap khac')," +
-                            "(1,1,2,'THU',300000,'2026-11-25','Thu nhap khac')"
-            );
+        db.execSQL(
+                "INSERT INTO NGAN_SACH " +
+                        "(nguoi_dung_id,danh_muc_id,tu_ngay,den_ngay,han_muc) VALUES " +
+                        "(1,3,date('now','localtime','start of month')," +
+                        "date('now','localtime','start of month','+1 month','-1 day'),2000000)," +
+                        "(1,6,date('now','localtime','start of month')," +
+                        "date('now','localtime','start of month','+1 month','-1 day'),1500000)"
+        );
 
-            // Chi tieu
-            db.execSQL(
-                    "INSERT INTO GIAO_DICH " +
-                            "(nguoi_dung_id,vi_id,danh_muc_id,loai_giao_dich," +
-                            "so_tien,ngay_giao_dich,tieu_de) VALUES " +
-                            "(1,2,6,'CHI',1500000,'2026-11-02','Tien nha')," +
-                            "(1,1,3,'CHI',180000,'2026-11-04','An uong')," +
-                            "(1,1,3,'CHI',120000,'2026-11-06','An uong')," +
-                            "(1,1,5,'CHI',200000,'2026-11-09','Di lai')," +
-                            "(1,1,4,'CHI',350000,'2026-11-11','Mua sam')," +
-                            "(1,1,3,'CHI',150000,'2026-11-14','An uong')," +
-                            "(1,1,3,'CHI',130000,'2026-11-17','An uong')," +
-                            "(1,1,4,'CHI',400000,'2026-11-21','Mua sam')," +
-                            "(1,1,5,'CHI',250000,'2026-11-23','Di lai')," +
-                            "(1,1,3,'CHI',950000,'2026-11-27','Chi tieu khac')"
-            );
+        db.execSQL(
+                "INSERT INTO MUC_TIEU " +
+                        "(muc_tieu_id,nguoi_dung_id,ten_muc_tieu,so_tien_can," +
+                        "so_tien_ban_dau,ngay_bat_dau,han_hoan_thanh,trang_thai) VALUES " +
+                        "(1,1,'Mua laptop',15000000,2000000," +
+                        "date('now','localtime','-10 days')," +
+                        "date('now','localtime','+6 months'),'DANG_THUC_HIEN')," +
+                        "(2,1,'Du lịch',5000000,5000000," +
+                        "date('now','localtime','-30 days')," +
+                        "date('now','localtime','+1 month'),'HOAN_THANH')," +
+                        "(3,1,'Quỹ dự phòng',10000000,500000," +
+                        "date('now','localtime','-20 days')," +
+                        "date('now','localtime','+1 year'),'TAM_DUNG')"
+        );
 
-            db.setTransactionSuccessful();
+        db.execSQL(
+                "INSERT INTO DONG_GOP_MUC_TIEU " +
+                        "(muc_tieu_id,so_tien,ngay_dong_gop,ghi_chu) VALUES " +
+                        "(1,500000,date('now','localtime','-5 days'),'Tiết kiệm tuần trước')," +
+                        "(1,1000000,date('now','localtime'),'Tiết kiệm hôm nay')"
+        );
 
-        } finally {
-            db.endTransaction();
-        }
+        db.execSQL(
+                "INSERT INTO THONG_BAO " +
+                        "(nguoi_dung_id,ngan_sach_id,loai_thong_bao,tieu_de,noi_dung) VALUES " +
+                        "(1,1,'NGAN_SACH','Ngân sách ăn uống','Theo dõi chi tiêu tháng này')"
+        );
+
+        db.execSQL(
+                "INSERT INTO THONG_BAO " +
+                        "(nguoi_dung_id,muc_tieu_id,loai_thong_bao,tieu_de,noi_dung) VALUES " +
+                        "(1,1,'MUC_TIEU','Mục tiêu mua laptop','Đã có khoản đóng góp mới')"
+        );
+
+        db.execSQL(
+                "INSERT INTO CAI_DAT " +
+                        "(nguoi_dung_id,ten_cai_dat,gia_tri) VALUES " +
+                        "(1,'tien_te','VND')"
+        );
     }
-
 }

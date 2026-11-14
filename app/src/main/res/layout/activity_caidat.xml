@@ -219,7 +219,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Ngôn ngữ hiển thị"
+                        android:text="Ngôn ngữ mặc định: Tiếng Việt"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="20dp"/>
                     <ImageButton
@@ -290,17 +290,13 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Cài đặt chung"
+                        android:text="Chế Độ Tối"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="20dp"/>
-                    <ImageButton
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:src="@drawable/ic_back2"
-                        android:scaleType="centerInside"
-                        android:clickable="false"
-                        app:tint="#BDC3C7"/>
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchDarkMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
 

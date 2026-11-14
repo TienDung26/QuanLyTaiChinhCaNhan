@@ -21,6 +21,10 @@ import androidx.fragment.app.Fragment;
 import com.example.quanlytaichinhcanhan.R;
 import com.example.quanlytaichinhcanhan.activity.DangNhap;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
+import androidx.appcompat.app.AlertDialog;
+import com.example.quanlytaichinhcanhan.activity.SessionManager;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.SwitchCompat;
 
 public class CaiDat extends Fragment {
 
@@ -62,10 +66,19 @@ public class CaiDat extends Fragment {
         });
         btnLogout = view.findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), DangNhap.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            requireActivity().finish();
+            new AlertDialog.Builder(requireContext())
+                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    .setTitle("Đăng xuất?")
+                    .setMessage("Bạn có chắc chắn muốn đăng xuất khỏi tài khoản?")
+                    .setNegativeButton("Hủy", (dialog, which) -> dialog.dismiss())
+                    .setPositiveButton("Đăng xuất", (dialog, which) -> {
+                        new SessionManager(requireContext()).logoutUser();
+
+                        Intent intent = new Intent(requireActivity(), DangNhap.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                    })
+                    .show();
         });
 
         menuAccount = view.findViewById(R.id.menuAccount);
@@ -73,7 +86,33 @@ public class CaiDat extends Fragment {
         menuSetting1 = view.findViewById(R.id.menuSetting1);
         menuSetting2 = view.findViewById(R.id.menuSetting2);
         menuSetting3 = view.findViewById(R.id.menuSetting3);
+        SwitchCompat switchDarkMode = view.findViewById(R.id.switchDarkMode);
+
+        SharedPreferences giaoDien = requireContext()
+                .getSharedPreferences("GiaoDien", Context.MODE_PRIVATE);
+
+        switchDarkMode.setChecked(giaoDien.getBoolean("cheDoToi", false));
+
+        switchDarkMode.setOnCheckedChangeListener((button, batCheDoToi) -> {
+            giaoDien.edit().putBoolean("cheDoToi", batCheDoToi).apply();
+
+            AppCompatDelegate.setDefaultNightMode(
+                    batCheDoToi
+                            ? AppCompatDelegate.MODE_NIGHT_YES
+                            : AppCompatDelegate.MODE_NIGHT_NO
+            );
+        });
+
+        menuSetting3.setOnClickListener(v ->
+                switchDarkMode.setChecked(!switchDarkMode.isChecked())
+        );
         menuInfo = view.findViewById(R.id.menuInfo);
+        menuInfo.setOnClickListener(v ->
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragmentContainer, new GioiThieuFragment())
+                        .addToBackStack(null)
+                        .commit()
+        );
 
         // Đã xóa toàn bộ các biến và ánh xạ navHome, navCategory, ... theo yêu cầu
     }

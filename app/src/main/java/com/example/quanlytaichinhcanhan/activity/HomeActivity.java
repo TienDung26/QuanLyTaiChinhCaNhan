@@ -1,10 +1,10 @@
 package com.example.quanlytaichinhcanhan.activity;
 
 import android.os.Bundle;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
-
+import com.example.quanlytaichinhcanhan.model.NguoiDung;
 import com.example.quanlytaichinhcanhan.R;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 import com.example.quanlytaichinhcanhan.fragment.CaiDat;
@@ -22,7 +22,13 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        new DatabaseHelper(this).insertSampleData();
+        NguoiDung user = new SessionManager(this).getUserDetails();
+        if (user == null) {
+            startActivity(new Intent(this, DangNhap.class));
+            finish();
+            return;
+        }
+        getIntent().putExtra("USER_ID", (long) user.getNguoiDungId());
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setOnItemSelectedListener(item -> {
