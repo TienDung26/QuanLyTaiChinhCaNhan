@@ -23,8 +23,7 @@ import com.example.quanlytaichinhcanhan.activity.DangNhap;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 import androidx.appcompat.app.AlertDialog;
 import com.example.quanlytaichinhcanhan.activity.SessionManager;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.appcompat.widget.SwitchCompat;
+
 
 public class CaiDat extends Fragment {
 
@@ -85,27 +84,6 @@ public class CaiDat extends Fragment {
         menuWallet = view.findViewById(R.id.menuWallet);
         menuSetting1 = view.findViewById(R.id.menuSetting1);
         menuSetting2 = view.findViewById(R.id.menuSetting2);
-        menuSetting3 = view.findViewById(R.id.menuSetting3);
-        SwitchCompat switchDarkMode = view.findViewById(R.id.switchDarkMode);
-
-        SharedPreferences giaoDien = requireContext()
-                .getSharedPreferences("GiaoDien", Context.MODE_PRIVATE);
-
-        switchDarkMode.setChecked(giaoDien.getBoolean("cheDoToi", false));
-
-        switchDarkMode.setOnCheckedChangeListener((button, batCheDoToi) -> {
-            giaoDien.edit().putBoolean("cheDoToi", batCheDoToi).apply();
-
-            AppCompatDelegate.setDefaultNightMode(
-                    batCheDoToi
-                            ? AppCompatDelegate.MODE_NIGHT_YES
-                            : AppCompatDelegate.MODE_NIGHT_NO
-            );
-        });
-
-        menuSetting3.setOnClickListener(v ->
-                switchDarkMode.setChecked(!switchDarkMode.isChecked())
-        );
         menuInfo = view.findViewById(R.id.menuInfo);
         menuInfo.setOnClickListener(v ->
                 requireActivity().getSupportFragmentManager().beginTransaction()

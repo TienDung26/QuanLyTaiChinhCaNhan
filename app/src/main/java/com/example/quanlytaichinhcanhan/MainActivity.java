@@ -11,20 +11,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quanlytaichinhcanhan.activity.DangNhap;
-import androidx.appcompat.app.AppCompatDelegate;
+
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        boolean cheDoToi = getSharedPreferences("GiaoDien", MODE_PRIVATE)
-                .getBoolean("cheDoToi", false);
-
-        AppCompatDelegate.setDefaultNightMode(
-                cheDoToi
-                        ? AppCompatDelegate.MODE_NIGHT_YES
-                        : AppCompatDelegate.MODE_NIGHT_NO
-        );
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         // Chờ 2 giây rồi tự động chuyển sang LoginActivity
