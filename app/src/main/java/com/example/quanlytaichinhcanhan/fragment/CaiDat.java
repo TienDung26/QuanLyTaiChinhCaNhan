@@ -32,7 +32,7 @@ public class CaiDat extends Fragment {
     Button btnEditProfile, btnLogout;
 
     // Các mục menu danh sách
-    LinearLayout menuAccount, menuWallet, menuSetting1, menuSetting2, menuSetting3, menuInfo;
+    LinearLayout menuAccount, menuWallet, menuSetting1, menuSetting2, menuInfo;
 
     @Nullable
     @Override
@@ -42,7 +42,6 @@ public class CaiDat extends Fragment {
 
         addViews(view);
         loadUserData();
-
         return view;
     }
 
@@ -51,7 +50,6 @@ public class CaiDat extends Fragment {
         btnBack = view.findViewById(R.id.btnBack);
         // Vì đã chuyển thành Fragment nằm trong BottomNav, nút Back có thể ẩn đi hoặc chuyển về trang chủ
         btnBack.setVisibility(View.GONE);
-
         tvProfileEmail = view.findViewById(R.id.tvProfileEmail);
         tvProfileName = view.findViewById(R.id.tvProfileName);
         tvAccountInfo = view.findViewById(R.id.tvAccountInfo);
@@ -84,6 +82,12 @@ public class CaiDat extends Fragment {
         menuWallet = view.findViewById(R.id.menuWallet);
         menuSetting1 = view.findViewById(R.id.menuSetting1);
         menuSetting2 = view.findViewById(R.id.menuSetting2);
+        menuSetting2.setOnClickListener(v->{
+            requireActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragmentContainer, new DoiMatKhau())
+                    .addToBackStack(null)
+                    .commit();
+        });
         menuInfo = view.findViewById(R.id.menuInfo);
         menuInfo.setOnClickListener(v ->
                 requireActivity().getSupportFragmentManager().beginTransaction()
