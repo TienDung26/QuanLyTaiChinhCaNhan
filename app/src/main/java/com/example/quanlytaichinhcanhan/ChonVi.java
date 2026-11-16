@@ -1,7 +1,5 @@
-﻿package com.example.finance;
+package com.example.quanlytaichinhcanhan;
 
-
-import com.example.quanlytaichinhcanhan.R;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,14 +10,13 @@ public class ChonVi extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.chon_vi);
 
-        // Truyá»n dá»¯ liá»‡u
+        // Truyền dữ liệu
 
 
-        // Sá»± kiá»‡n click
+        // Sự kiện click
 
 
-        // Back dá»¯ liá»‡u vá» trang thÃªm giao dá»‹ch
+        // Back dữ liệu về trang thêm giao dịch
     }
 }
-
 

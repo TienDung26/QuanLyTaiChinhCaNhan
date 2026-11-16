@@ -1,7 +1,5 @@
-﻿package com.example.finance;
+package com.example.quanlytaichinhcanhan;
 
-
-import com.example.quanlytaichinhcanhan.R;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -26,21 +24,20 @@ public class ChiTietGiaoDich extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.chi_tiet_giao_dich);
 
-        //Truyá»n dá»¯ liá»‡u
+        //Truyền dữ liệu
         btnQuayLai = findViewById(R.id.btnQuayLai);
         btnSuaGiaoDich = findViewById(R.id.btnSuaGiaoDich);
         btnXoaGiaoDich = findViewById(R.id.btnXoaGiaoDich);
 
-        // Back vá» trang trÆ°á»›c Ä‘Ã³ do cÃ³ 2 options
+        // Back về trang trước đó do có 2 options
         btnQuayLai.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 finish();
             }
         });
-        // Sá»± kiá»‡n sá»­a + truyá»n dá»¯ liá»‡u
+        // Sự kiện sửa + truyền dữ liệu
 
-        // Sá»± kiá»‡n xÃ³a
+        // Sự kiện xóa
     }
 }
-

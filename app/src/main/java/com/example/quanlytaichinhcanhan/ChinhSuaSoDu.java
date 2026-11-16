@@ -1,7 +1,5 @@
-﻿package com.example.finance;
+package com.example.quanlytaichinhcanhan;
 
-
-import com.example.quanlytaichinhcanhan.R;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,7 +9,5 @@ public class ChinhSuaSoDu extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.chinh_sua_so_du);
-
-
+    }
 }
-
