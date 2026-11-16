@@ -72,7 +72,7 @@ public class ThietLapBanDau extends AppCompatActivity {
             if(selectedTypeStr.contains("ngân hàng")){
                 loaiVi="NGAN_HANG";
             }else if(selectedTypeStr.contains("Khác")){
-                loaiVi = "Khác";
+                loaiVi = "KHAC";
             }
             //xử lý chuỗi spinner thành mã tiền tệ
             long initialBalance = Long.parseLong(balanceStr);
@@ -100,7 +100,8 @@ public class ThietLapBanDau extends AppCompatActivity {
             if(rowId != -1){
                 Toast.makeText(this, "Thiết lập ban đầu thành công!", Toast.LENGTH_SHORT).show();
                 //chuyển sang trang chủ
-                Intent intent = new Intent(ThietLapBanDau.this, HomeActivity.class);
+                Intent intent = new Intent(ThietLapBanDau.this, TrangChu.class);
+                intent.putExtra("NGUOI_DUNG_ID", nguoiDungId);
                 startActivity(intent);
                 finish();
             }else {

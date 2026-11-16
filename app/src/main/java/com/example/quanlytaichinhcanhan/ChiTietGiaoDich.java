@@ -24,12 +24,12 @@ public class ChiTietGiaoDich extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.chi_tiet_giao_dich);
 
-        //Truyền dữ liệu
+        //Truyen du lieu
         btnQuayLai = findViewById(R.id.btnQuayLai);
         btnSuaGiaoDich = findViewById(R.id.btnSuaGiaoDich);
         btnXoaGiaoDich = findViewById(R.id.btnXoaGiaoDich);
 
-        // Back về trang trước đó do có 2 options
+        // Back
         btnQuayLai.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

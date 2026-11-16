@@ -43,7 +43,11 @@ public class HomeActivity extends AppCompatActivity {
             } else if (id == R.id.nav_cai_dat) {
                 f = new CaiDat();
             } else {
-                f = PlaceholderFragment.newInstance("Trang chủ");
+                if (id == R.id.nav_trang_chu) {
+                    startActivity(new Intent(HomeActivity.this,TrangChu.class));
+                    return true;
+                }
+                return false;
             }
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragmentContainer, f)
