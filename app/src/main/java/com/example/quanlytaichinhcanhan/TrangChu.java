@@ -1,7 +1,5 @@
-﻿package com.example.finance;
+package com.example.quanlytaichinhcanhan;
 
-
-import com.example.quanlytaichinhcanhan.R;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -16,28 +14,30 @@ public class TrangChu extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trang_chu);
 
-        //Truyá»n dá»¯ liá»‡u
+        //Truyền dữ liệu
         btnThemGiaoDich = findViewById(R.id.btnThemGiaoDich);
 
-        //Truyá»n tÃªn User
+        //Truyền tên User
 
-        // áº¨n hiá»‡n sá»‘ tiá»n
+        // Ẩn hiện số tiền
 
-        // Báº¥m chuyá»ƒn Ä‘á»•i tiá»n giá»¯a cÃ¡c vÃ­
+        //Truyền số tiền vào tiền mặt và tiền tài khoản, tổng số tiền = tiền mặt + tiền tk
 
-        // Danh sÃ¡ch chi
+        // Bấm chuyển đổi tiền giữa các ví
 
-        // Danh sÃ¡ch thu
+        // Danh sách chi
 
-        // Xem táº¥t cáº£ ( NgÃ¢n sÃ¡ch thÃ¡ng nÃ y )
+        // Danh sách thu
 
-        // Chi tiáº¿t danh má»¥c
+        // Xem tất cả ( Ngân sách tháng này )
 
-        // Xem táº¥t cáº£ ( Giao dá»‹ch gáº§n Ä‘Ã¢y )
+        // Chi tiết danh mục
 
-        // Chi tiáº¿t giao dá»‹ch gáº§n Ä‘Ã¢y
+        // Xem tất cả ( Giao dịch gần đây )
 
-        // ThÃªm giao dá»‹ch +
+        // Chi tiết giao dịch gần đây
+
+        // Thêm giao dịch +
         btnThemGiaoDich.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -46,9 +46,9 @@ public class TrangChu extends AppCompatActivity {
             }
         });
 
-        // Navigation : Danh má»¥c
+        // Navigation : Danh mục
 
-        // Navigation: Láº­p káº¿ hoáº¡ch
+        // Navigation: Lập kế hoạch
 
 
     }
