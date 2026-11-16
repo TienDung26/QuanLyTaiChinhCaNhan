@@ -38,6 +38,16 @@
         <activity
             android:name=".activity.HomeActivity"
             android:exported="false" />
+        <!--Trang chủ-->
+        <activity
+            android:name=".activity.TrangChu"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ThemGiaoDich"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChonVi"
+            android:exported="false" />
         <activity
             android:name=".activity.AddEditCategoryActivity"
             android:exported="false"
