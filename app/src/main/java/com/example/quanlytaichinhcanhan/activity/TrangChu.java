@@ -6,7 +6,10 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.widget.TextView;
 import com.example.quanlytaichinhcanhan.activity.ThemGiaoDich;
-import androidx.appcompat.app.AppCompatActivity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.fragment.app.Fragment;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.quanlytaichinhcanhan.R;
@@ -16,7 +19,7 @@ import com.example.quanlytaichinhcanhan.model.NguoiDung;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-public class TrangChu extends AppCompatActivity {
+public class TrangChu extends Fragment {
 
     FloatingActionButton btnThemGiaoDich;
 
@@ -24,35 +27,31 @@ public class TrangChu extends AppCompatActivity {
     TextView tvTenNguoiDung;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.trang_chu);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.trang_chu, container, false);
 
-        // Liên kết giao diện
-        btnThemGiaoDich = findViewById(R.id.btnThemGiaoDich);
+        btnThemGiaoDich = view.findViewById(R.id.btnThemGiaoDich);
+        tvTongSoDu = view.findViewById(R.id.tvTongSoDu);
+        tvTienMat = view.findViewById(R.id.tvTienMat);
+        tvNganHang = view.findViewById(R.id.tvNganHang);
+        tvTenNguoiDung = view.findViewById(R.id.tvTenNguoiDung);
 
-        tvTongSoDu = findViewById(R.id.tvTongSoDu);
-        tvTienMat = findViewById(R.id.tvTienMat);
-        tvNganHang = findViewById(R.id.tvNganHang);
-        tvTenNguoiDung = findViewById(R.id.tvTenNguoiDung);
-
-        // Lấy dữ liệu từ Database
         loadWalletData();
 
-        // Nút thêm giao dịch
         btnThemGiaoDich.setOnClickListener(v -> {
-            Intent themgiaodich = new Intent(
-                    TrangChu.this, ThemGiaoDich.class
-            );
-            startActivity(themgiaodich);
+            Intent intent = new Intent(requireContext(), ThemGiaoDich.class);
+            startActivity(intent);
         });
+
+        return view;
     }
 
     // Phương thức lấy dữ liệu ví và người dùng
     private void loadWalletData() {
 
         // Lấy người dùng hiện tại
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             tvTenNguoiDung.setText("Người dùng");
@@ -70,7 +69,7 @@ public class TrangChu extends AppCompatActivity {
 
         int nguoiDungId = user.getNguoiDungId();
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
+        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         // Lấy tổng tiền mặt
