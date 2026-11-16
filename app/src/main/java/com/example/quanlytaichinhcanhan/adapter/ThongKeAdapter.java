@@ -44,7 +44,8 @@ public class ThongKeAdapter extends RecyclerView.Adapter<ThongKeAdapter.VH> {
         ThongKeItem t = ds.get(position);
         int pt = tong > 0 ? (int) (t.tien * 100 / tong) : 0;
         h.tvTen.setText(t.ten + " (" + t.soGd + " GD)");
-        h.tvTien.setText(Utils.formatTien(t.tien) + "  " + pt + "%");
+        h.tvTien.setText(Utils.formatTien(t.tien));
+        h.tvPhanTram.setText(pt + "%");
         h.progress.setProgress(pt);
         h.progress.setProgressTintList(ColorStateList.valueOf(mau));
     }
@@ -55,13 +56,14 @@ public class ThongKeAdapter extends RecyclerView.Adapter<ThongKeAdapter.VH> {
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        TextView tvTen, tvTien;
+        TextView tvTen, tvTien, tvPhanTram;
         ProgressBar progress;
 
         VH(@NonNull View v) {
             super(v);
             tvTen = v.findViewById(R.id.tvTen);
             tvTien = v.findViewById(R.id.tvTien);
+            tvPhanTram = v.findViewById(R.id.tvPhanTram);
             progress = v.findViewById(R.id.progress);
         }
     }

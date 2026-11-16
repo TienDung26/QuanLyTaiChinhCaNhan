@@ -10,8 +10,8 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.LinearLayout;
 
-import androidx.cardview.widget.CardView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -52,7 +52,7 @@ public class TrangChu extends AppCompatActivity {
         cardTongThu = findViewById(R.id.cardTongThu);
         cardTongChi = findViewById(R.id.cardTongChi);
 
-        // Bấm toàn bộ thẻ tổng số dư để mở trang chuyển tiền
+        // Bấm thẻ tổng số dư để mở trang chuyển tiền
         cardTongSoDu.setOnClickListener(v -> {
             Intent intent = new Intent(
                     TrangChu.this,
@@ -137,90 +137,88 @@ public class TrangChu extends AppCompatActivity {
         DatabaseHelper dbHelper = new DatabaseHelper(this);
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        // Công thức số dư:
-        // Số dư ban đầu + Thu - Chi - Chuyển đi + Chuyển đến
-        String sql =
-                "SELECT " +
-                        "COALESCE(SUM(v.so_du_ban_dau), 0) " +
+        try {
+            // Công thức số dư:
+            // Số dư ban đầu + Thu - Chi - Chuyển đi + Chuyển đến
+            String sql =
+                    "SELECT " +
+                            "COALESCE(SUM(v.so_du_ban_dau), 0) " +
 
-                        "+ COALESCE((SELECT SUM(g.so_tien) " +
-                        "FROM GIAO_DICH g " +
-                        "WHERE g.vi_id = v.vi_id " +
-                        "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                        "AND g.loai_giao_dich = 'THU'), 0) " +
+                            "+ COALESCE((SELECT SUM(g.so_tien) " +
+                            "FROM GIAO_DICH g " +
+                            "WHERE g.vi_id = v.vi_id " +
+                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
+                            "AND g.loai_giao_dich = 'THU'), 0) " +
 
-                        "- COALESCE((SELECT SUM(g.so_tien) " +
-                        "FROM GIAO_DICH g " +
-                        "WHERE g.vi_id = v.vi_id " +
-                        "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                        "AND g.loai_giao_dich = 'CHI'), 0) " +
+                            "- COALESCE((SELECT SUM(g.so_tien) " +
+                            "FROM GIAO_DICH g " +
+                            "WHERE g.vi_id = v.vi_id " +
+                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
+                            "AND g.loai_giao_dich = 'CHI'), 0) " +
 
-                        "- COALESCE((SELECT SUM(g.so_tien) " +
-                        "FROM GIAO_DICH g " +
-                        "WHERE g.vi_id = v.vi_id " +
-                        "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                        "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
+                            "- COALESCE((SELECT SUM(g.so_tien) " +
+                            "FROM GIAO_DICH g " +
+                            "WHERE g.vi_id = v.vi_id " +
+                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
+                            "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
 
-                        "+ COALESCE((SELECT SUM(g.so_tien) " +
-                        "FROM GIAO_DICH g " +
-                        "WHERE g.vi_dich_id = v.vi_id " +
-                        "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                        "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
+                            "+ COALESCE((SELECT SUM(g.so_tien) " +
+                            "FROM GIAO_DICH g " +
+                            "WHERE g.vi_dich_id = v.vi_id " +
+                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
+                            "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
 
-                        "FROM VI v " +
-                        "WHERE v.nguoi_dung_id = ? " +
-                        "AND v.loai_vi = ? " +
-                        "AND v.da_an = 0";
+                            "FROM VI v " +
+                            "WHERE v.nguoi_dung_id = ? " +
+                            "AND v.loai_vi = ? " +
+                            "AND v.da_an = 0";
 
-        // Lấy số dư tiền mặt
-        Cursor c1 = db.rawQuery(
-                sql,
-                new String[]{
-                        String.valueOf(nguoiDungId),
-                        "TIEN_MAT"
+            // Lấy số dư tiền mặt
+            long tienMat = 0;
+
+            try (Cursor c1 = db.rawQuery(
+                    sql,
+                    new String[]{
+                            String.valueOf(nguoiDungId),
+                            "TIEN_MAT"
+                    }
+            )) {
+                if (c1.moveToFirst()) {
+                    tienMat = c1.getLong(0);
                 }
-        );
+            }
 
-        long tienMat = 0;
+            // Lấy số dư ngân hàng
+            long nganHang = 0;
 
-        if (c1.moveToFirst()) {
-            tienMat = c1.getLong(0);
-        }
-
-        c1.close();
-
-        // Lấy số dư ngân hàng
-        Cursor c2 = db.rawQuery(
-                sql,
-                new String[]{
-                        String.valueOf(nguoiDungId),
-                        "NGAN_HANG"
+            try (Cursor c2 = db.rawQuery(
+                    sql,
+                    new String[]{
+                            String.valueOf(nguoiDungId),
+                            "NGAN_HANG"
+                    }
+            )) {
+                if (c2.moveToFirst()) {
+                    nganHang = c2.getLong(0);
                 }
-        );
+            }
 
-        long nganHang = 0;
+            // Tính tổng số dư
+            long tongSoDu = tienMat + nganHang;
 
-        if (c2.moveToFirst()) {
-            nganHang = c2.getLong(0);
+            NumberFormat formatter = NumberFormat.getInstance(
+                    new Locale("vi", "VN")
+            );
+
+            // Hiển thị lên giao diện
+            tvTienMat.setText(formatter.format(tienMat) + " đ");
+            tvNganHang.setText(formatter.format(nganHang) + " đ");
+            tvTongSoDu.setText(formatter.format(tongSoDu) + " đ");
+
+        } finally {
+            db.close();
+            dbHelper.close();
         }
-
-        c2.close();
-
-        // Tính tổng số dư
-        long tongSoDu = tienMat + nganHang;
-
-        // Định dạng tiền Việt Nam
-        NumberFormat formatter = NumberFormat.getInstance(
-                new Locale("vi", "VN")
-        );
-
-        // Hiển thị lên giao diện
-        tvTienMat.setText(formatter.format(tienMat) + " đ");
-        tvNganHang.setText(formatter.format(nganHang) + " đ");
-        tvTongSoDu.setText(formatter.format(tongSoDu) + " đ");
-
-        db.close();
-        dbHelper.close();
     }
 
     // Tính tổng thu và tổng chi trong tháng
@@ -235,55 +233,56 @@ public class TrangChu extends AppCompatActivity {
         DatabaseHelper helper = new DatabaseHelper(this);
         SQLiteDatabase db = helper.getReadableDatabase();
 
-        String sql =
-                "SELECT " +
+        try {
+            String sql =
+                    "SELECT " +
 
-                        "COALESCE(SUM(CASE " +
-                        "WHEN loai_giao_dich = 'THU' " +
-                        "THEN so_tien ELSE 0 END), 0), " +
+                            "COALESCE(SUM(CASE " +
+                            "WHEN loai_giao_dich = 'THU' " +
+                            "THEN so_tien ELSE 0 END), 0), " +
 
-                        "COALESCE(SUM(CASE " +
-                        "WHEN loai_giao_dich = 'CHI' " +
-                        "THEN so_tien ELSE 0 END), 0) " +
+                            "COALESCE(SUM(CASE " +
+                            "WHEN loai_giao_dich = 'CHI' " +
+                            "THEN so_tien ELSE 0 END), 0) " +
 
-                        "FROM GIAO_DICH " +
+                            "FROM GIAO_DICH " +
 
-                        "WHERE nguoi_dung_id = ? " +
+                            "WHERE nguoi_dung_id = ? " +
 
-                        "AND strftime('%Y-%m', ngay_giao_dich) = " +
-                        "strftime('%Y-%m', 'now', 'localtime')";
+                            "AND strftime('%Y-%m', ngay_giao_dich) = " +
+                            "strftime('%Y-%m', 'now', 'localtime')";
 
-        Cursor cursor = db.rawQuery(
-                sql,
-                new String[]{
-                        String.valueOf(user.getNguoiDungId())
+            long tongThu = 0;
+            long tongChi = 0;
+
+            try (Cursor cursor = db.rawQuery(
+                    sql,
+                    new String[]{
+                            String.valueOf(user.getNguoiDungId())
+                    }
+            )) {
+                if (cursor.moveToFirst()) {
+                    tongThu = cursor.getLong(0);
+                    tongChi = cursor.getLong(1);
                 }
-        );
+            }
 
-        long tongThu = 0;
-        long tongChi = 0;
+            NumberFormat formatter = NumberFormat.getInstance(
+                    new Locale("vi", "VN")
+            );
 
-        if (cursor.moveToFirst()) {
-            tongThu = cursor.getLong(0);
-            tongChi = cursor.getLong(1);
+            // Hiển thị tổng thu và tổng chi
+            tvTongThu.setText(formatter.format(tongThu) + " đ");
+            tvTongChi.setText(formatter.format(tongChi) + " đ");
+
+            // Màu sắc
+            tvTongThu.setTextColor(Color.parseColor("#07875C"));
+            tvTongChi.setTextColor(Color.parseColor("#E65C5C"));
+
+        } finally {
+            db.close();
+            helper.close();
         }
-
-        // Định dạng tiền Việt Nam
-        NumberFormat formatter = NumberFormat.getInstance(
-                new Locale("vi", "VN")
-        );
-
-        // Hiển thị tổng thu và tổng chi
-        tvTongThu.setText(formatter.format(tongThu) + " đ");
-        tvTongChi.setText(formatter.format(tongChi) + " đ");
-
-        // Màu sắc
-        tvTongThu.setTextColor(Color.parseColor("#07875C"));
-        tvTongChi.setTextColor(Color.parseColor("#E65C5C"));
-
-        cursor.close();
-        db.close();
-        helper.close();
     }
 
     // Hiển thị giao dịch gần đây
@@ -298,122 +297,125 @@ public class TrangChu extends AppCompatActivity {
         DatabaseHelper helper = new DatabaseHelper(this);
         SQLiteDatabase db = helper.getReadableDatabase();
 
-        // Ẩn các dòng giao dịch cũ trước khi tải dữ liệu mới
-        LinearLayout layout1 = findViewById(R.id.layoutGiaoDich1);
-        LinearLayout layout2 = findViewById(R.id.layoutGiaoDich2);
+        try {
+            // Ẩn các dòng giao dịch cũ trước khi tải dữ liệu mới
+            LinearLayout layout1 = findViewById(R.id.layoutGiaoDich1);
+            LinearLayout layout2 = findViewById(R.id.layoutGiaoDich2);
 
-        View divider = findViewById(R.id.dividerGiaoDich);
-        TextView tvChuaCo = findViewById(R.id.tvChuaCoGiaoDich);
+            View divider = findViewById(R.id.dividerGiaoDich);
+            TextView tvChuaCo = findViewById(R.id.tvChuaCoGiaoDich);
 
-        layout1.setVisibility(View.GONE);
-        layout2.setVisibility(View.GONE);
-        divider.setVisibility(View.GONE);
-        tvChuaCo.setVisibility(View.VISIBLE);
+            layout1.setVisibility(View.GONE);
+            layout2.setVisibility(View.GONE);
+            divider.setVisibility(View.GONE);
+            tvChuaCo.setVisibility(View.VISIBLE);
 
-        // Truy vấn 2 giao dịch mới nhất
-        String sql =
-                "SELECT " +
-                        "g.giao_dich_id, " +
-                        "COALESCE(d.ten_danh_muc, 'Giao dịch'), " +
-                        "COALESCE(d.bieu_tuong, '💰'), " +
-                        "d.mau_sac, " +
+            // Truy vấn 2 giao dịch mới nhất
+            String sql =
+                    "SELECT " +
+                            "g.giao_dich_id, " +
+                            "COALESCE(d.ten_danh_muc, 'Giao dịch'), " +
+                            "COALESCE(d.bieu_tuong, '💰'), " +
+                            "d.mau_sac, " +
 
-                        "CASE " +
-                        "WHEN date(g.ngay_tao, 'localtime') = date('now', 'localtime') " +
-                        "THEN 'Hôm nay, ' || strftime('%H:%M', g.ngay_tao, 'localtime') " +
+                            "CASE " +
+                            "WHEN date(g.ngay_tao, 'localtime') = date('now', 'localtime') " +
+                            "THEN 'Hôm nay, ' || strftime('%H:%M', g.ngay_tao, 'localtime') " +
 
-                        "WHEN date(g.ngay_tao, 'localtime') = date('now', 'localtime', '-1 day') " +
-                        "THEN 'Hôm qua, ' || strftime('%H:%M', g.ngay_tao, 'localtime') " +
+                            "WHEN date(g.ngay_tao, 'localtime') = date('now', 'localtime', '-1 day') " +
+                            "THEN 'Hôm qua, ' || strftime('%H:%M', g.ngay_tao, 'localtime') " +
 
-                        "ELSE strftime('%d/%m, %H:%M', g.ngay_tao, 'localtime') " +
-                        "END, " +
+                            "ELSE strftime('%d/%m, %H:%M', g.ngay_tao, 'localtime') " +
+                            "END, " +
 
-                        "g.so_tien, " +
-                        "g.loai_giao_dich, " +
-                        "v.ten_vi " +
+                            "g.so_tien, " +
+                            "g.loai_giao_dich, " +
+                            "v.ten_vi " +
 
-                        "FROM GIAO_DICH g " +
+                            "FROM GIAO_DICH g " +
 
-                        "LEFT JOIN DANH_MUC d " +
-                        "ON g.danh_muc_id = d.danh_muc_id " +
-                        "AND g.nguoi_dung_id = d.nguoi_dung_id " +
+                            "LEFT JOIN DANH_MUC d " +
+                            "ON g.danh_muc_id = d.danh_muc_id " +
+                            "AND g.nguoi_dung_id = d.nguoi_dung_id " +
 
-                        "LEFT JOIN VI v " +
-                        "ON g.vi_id = v.vi_id " +
-                        "AND g.nguoi_dung_id = v.nguoi_dung_id " +
+                            "LEFT JOIN VI v " +
+                            "ON g.vi_id = v.vi_id " +
+                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
 
-                        "WHERE g.nguoi_dung_id = ? " +
-                        "AND g.loai_giao_dich IN ('THU', 'CHI') " +
+                            "WHERE g.nguoi_dung_id = ? " +
+                            "AND g.loai_giao_dich IN ('THU', 'CHI') " +
 
-                        "ORDER BY g.ngay_tao DESC, g.giao_dich_id DESC " +
-                        "LIMIT 2";
+                            "ORDER BY g.ngay_tao DESC, g.giao_dich_id DESC " +
+                            "LIMIT 2";
 
-        Cursor cursor = db.rawQuery(
-                sql,
-                new String[]{
-                        String.valueOf(user.getNguoiDungId())
+            try (Cursor cursor = db.rawQuery(
+                    sql,
+                    new String[]{
+                            String.valueOf(user.getNguoiDungId())
+                    }
+            )) {
+
+                int viTri = 1;
+
+                NumberFormat formatter = NumberFormat.getInstance(
+                        new Locale("vi", "VN")
+                );
+
+                while (cursor.moveToNext()) {
+
+                    int giaoDichId = cursor.getInt(0);
+
+                    String tenDanhMuc = cursor.getString(1);
+                    String bieuTuong = cursor.getString(2);
+                    String mauSac = cursor.getString(3);
+                    String thoiGian = cursor.getString(4);
+
+                    long soTien = cursor.getLong(5);
+                    String loaiGiaoDich = cursor.getString(6);
+                    String tenVi = cursor.getString(7);
+
+                    // Thêm thông tin ví vào thời gian
+                    thoiGian = thoiGian + " · " + tenVi;
+
+                    // Định dạng số tiền
+                    String tienHienThi;
+
+                    if (loaiGiaoDich.equals("CHI")) {
+                        tienHienThi = "-" + formatter.format(soTien) + " đ";
+                    } else {
+                        tienHienThi = "+" + formatter.format(soTien) + " đ";
+                    }
+
+                    // Hiển thị từng giao dịch
+                    hienThiGiaoDich(
+                            viTri,
+                            giaoDichId,
+                            bieuTuong,
+                            tenDanhMuc,
+                            thoiGian,
+                            tienHienThi,
+                            loaiGiaoDich,
+                            mauSac
+                    );
+
+                    viTri++;
                 }
-        );
 
-        int viTri = 1;
+                // Nếu có giao dịch thì ẩn thông báo chưa có
+                if (viTri > 1) {
+                    tvChuaCo.setVisibility(View.GONE);
+                }
 
-        NumberFormat formatter = NumberFormat.getInstance(
-                new Locale("vi", "VN")
-        );
-
-        while (cursor.moveToNext()) {
-
-            int giaoDichId = cursor.getInt(0);
-
-            String tenDanhMuc = cursor.getString(1);
-            String bieuTuong = cursor.getString(2);
-            String mauSac = cursor.getString(3);
-            String thoiGian = cursor.getString(4);
-
-            long soTien = cursor.getLong(5);
-            String loaiGiaoDich = cursor.getString(6);
-            String tenVi = cursor.getString(7);
-
-            // Thêm thông tin ví vào thời gian
-            thoiGian = thoiGian + " · " + tenVi;
-
-            // Định dạng số tiền
-            String tienHienThi;
-
-            if (loaiGiaoDich.equals("CHI")) {
-                tienHienThi = "-" + formatter.format(soTien) + " đ";
-            } else {
-                tienHienThi = "+" + formatter.format(soTien) + " đ";
+                // Chỉ hiện đường ngăn cách khi có 2 giao dịch
+                if (viTri > 2) {
+                    divider.setVisibility(View.VISIBLE);
+                }
             }
 
-            // Hiển thị từng giao dịch
-            hienThiGiaoDich(
-                    viTri,
-                    giaoDichId,
-                    bieuTuong,
-                    tenDanhMuc,
-                    thoiGian,
-                    tienHienThi,
-                    loaiGiaoDich,
-                    mauSac
-            );
-
-            viTri++;
+        } finally {
+            db.close();
+            helper.close();
         }
-
-        // Nếu có giao dịch thì ẩn thông báo chưa có
-        if (viTri > 1) {
-            tvChuaCo.setVisibility(View.GONE);
-        }
-
-        // Chỉ hiện đường ngăn cách khi có 2 giao dịch
-        if (viTri > 2) {
-            divider.setVisibility(View.VISIBLE);
-        }
-
-        cursor.close();
-        db.close();
-        helper.close();
     }
 
     // Hiển thị một dòng giao dịch

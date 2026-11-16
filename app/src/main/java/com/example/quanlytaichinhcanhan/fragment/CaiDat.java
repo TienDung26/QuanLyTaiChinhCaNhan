@@ -79,6 +79,12 @@ public class CaiDat extends Fragment {
         });
 
         menuAccount = view.findViewById(R.id.menuAccount);
+        menuAccount.setOnClickListener(v->{
+            requireActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragmentContainer, new HoSo())
+                    .addToBackStack(null)
+                    .commit();
+        });
         menuWallet = view.findViewById(R.id.menuWallet);
         menuSetting1 = view.findViewById(R.id.menuSetting1);
         menuSetting2 = view.findViewById(R.id.menuSetting2);

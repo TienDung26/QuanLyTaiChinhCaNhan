@@ -40,9 +40,6 @@
             android:exported="false" />
         <!--Trang chủ-->
         <activity
-            android:name=".activity.TrangChu"
-            android:exported="false" />
-        <activity
             android:name=".activity.ThemGiaoDich"
             android:exported="false" />
         <activity
