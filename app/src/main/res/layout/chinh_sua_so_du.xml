@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F8FA">
+    android:background="#F5F8FA"
+    android:layout_marginTop="40dp">
 
     <!-- HEADER -->
     <LinearLayout
@@ -31,14 +32,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chỉnh sửa số dư"
+            android:text="Chuyển tiền"
             android:textSize="17sp"
             android:textStyle="bold"
             android:textColor="#253B55"
             android:layout_marginStart="8dp"/>
 
     </LinearLayout>
-
 
     <!-- VÙNG NỘI DUNG -->
     <ScrollView
@@ -48,7 +48,7 @@
         android:fillViewport="true"
         android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/layoutHeader"
-        app:layout_constraintBottom_toTopOf="@id/btnLuu"
+        app:layout_constraintBottom_toTopOf="@id/btnChuyenTien"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -60,127 +60,119 @@
             android:paddingTop="8dp"
             android:paddingBottom="16dp">
 
-            <!-- 1. CHỌN VÍ -->
+            <!-- VÍ NGUỒN -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chọn ví"
+                android:text="Chuyển từ ví"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#253B55"
                 android:layout_marginBottom="8dp"/>
 
-            <RadioGroup
-                android:id="@+id/rgChonVi"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <!-- VÍ TIỀN MẶT -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardTienMat"
-                    android:layout_width="match_parent"
-                    android:layout_height="64dp"
-                    android:layout_marginBottom="6dp"
-                    app:cardCornerRadius="11dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="#13A879"
-                    app:cardBackgroundColor="#F0FBF6">
-
-                    <RadioButton
-                        android:id="@+id/rbTienMat"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:checked="true"
-                        android:buttonTint="#07875C"
-                        android:paddingHorizontal="10dp"
-                        android:drawablePadding="10dp"
-                        android:text="  💵   Tiền mặt\n       2.450.000 đ"
-                        android:textSize="13sp"
-                        android:textColor="#253B55"
-                        android:gravity="center_vertical"
-                        android:background="@android:color/transparent"/>
-
-                </com.google.android.material.card.MaterialCardView>
-
-
-                <!-- VÍ NGÂN HÀNG -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardNganHang"
-                    android:layout_width="match_parent"
-                    android:layout_height="64dp"
-                    app:cardCornerRadius="11dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="#DFE7EF"
-                    app:cardBackgroundColor="#FFFFFF">
-
-                    <RadioButton
-                        android:id="@+id/rbNganHang"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:buttonTint="#9AA6B2"
-                        android:paddingHorizontal="10dp"
-                        android:drawablePadding="10dp"
-                        android:text="  🏦   Tài khoản\n       10.000.000 đ"
-                        android:textSize="13sp"
-                        android:textColor="#253B55"
-                        android:gravity="center_vertical"
-                        android:background="@android:color/transparent"/>
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </RadioGroup>
-
-
-            <!-- 2. SỐ DƯ HIỆN TẠI -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Số dư hiện tại"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:textColor="#253B55"
-                android:layout_marginTop="20dp"/>
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                app:cardCornerRadius="9dp"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="11dp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#F0F4F7"
+                app:cardBackgroundColor="#F0FBF6"
                 app:strokeWidth="1dp"
-                app:strokeColor="#DFE7EF">
+                app:strokeColor="#13A879">
 
-                <TextView
-                    android:id="@+id/txtSoDuHienTai"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="12dp"
-                    android:text="2.450.000 đ"
-                    android:textSize="13sp"
-                    android:textColor="#647993"/>
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <Spinner
+                        android:id="@+id/spinnerViNguon"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:backgroundTint="#07875C"/>
+
+                    <TextView
+                        android:id="@+id/txtSoDuNguon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Số dư: 0 đ"
+                        android:textSize="13sp"
+                        android:textColor="#07875C"
+                        android:textStyle="bold"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- BIỂU TƯỢNG CHUYỂN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="↓"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#07875C"/>
 
-            <!-- 3. SỐ DƯ THỰC TẾ -->
+            <!-- VÍ ĐÍCH -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Số dư thực tế"
+                android:text="Chuyển đến ví"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#253B55"
-                android:layout_marginTop="17dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="11dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:strokeWidth="1dp"
+                app:strokeColor="#DFE7EF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <Spinner
+                        android:id="@+id/spinnerViDich"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:backgroundTint="#07875C"/>
+
+                    <TextView
+                        android:id="@+id/txtSoDuDich"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Số dư: 0 đ"
+                        android:textSize="13sp"
+                        android:textColor="#647993"
+                        android:layout_marginTop="5dp"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- SỐ TIỀN CHUYỂN -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số tiền chuyển"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#253B55"
+                android:layout_marginTop="22dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="7dp"
                 app:cardCornerRadius="9dp"
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="#FFFFFF"
@@ -195,13 +187,13 @@
                     android:paddingHorizontal="12dp">
 
                     <EditText
-                        android:id="@+id/edtSoDuThucTe"
+                        android:id="@+id/edtSoTienChuyen"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:hint="Nhập số dư thực tế"
-                        android:inputType="numberDecimal"
-                        android:textSize="13sp"
+                        android:hint="Nhập số tiền muốn chuyển"
+                        android:inputType="number"
+                        android:textSize="15sp"
                         android:textColor="#253B55"
                         android:textColorHint="#9AAABD"
                         android:background="@null"
@@ -211,7 +203,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="đ"
-                        android:textSize="14sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         android:textColor="#253B55"/>
 
@@ -219,86 +211,65 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-
-            <!-- 4. LÝ DO ĐIỀU CHỈNH -->
+            <!-- NỘI DUNG CHUYỂN TIỀN -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Lý do điều chỉnh (nếu có chênh lệch)"
+                android:text="Nội dung chuyển tiền"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#253B55"
-                android:layout_marginTop="17dp"/>
+                android:layout_marginTop="20dp"/>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="78dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="85dp"
+                android:layout_marginTop="7dp"
                 app:cardCornerRadius="9dp"
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:strokeWidth="1dp"
                 app:strokeColor="#DFE7EF">
 
-                <LinearLayout
+                <EditText
+                    android:id="@+id/edtNoiDung"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
                     android:gravity="top"
-                    android:padding="10dp">
-
-                    <TextView
-                        android:layout_width="22dp"
-                        android:layout_height="wrap_content"
-                        android:text="▤"
-                        android:textSize="17sp"
-                        android:textColor="#607D9A"/>
-
-                    <EditText
-                        android:id="@+id/edtLyDo"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:layout_marginStart="8dp"
-                        android:gravity="top"
-                        android:hint="Nhập lý do..."
-                        android:textSize="13sp"
-                        android:textColor="#253B55"
-                        android:textColorHint="#9AAABD"
-                        android:background="@null"
-                        android:inputType="textCapSentences|textMultiLine"
-                        android:maxLength="200"
-                        android:minLines="2"
-                        android:padding="0dp"/>
-
-                </LinearLayout>
+                    android:hint="Nhập nội dung chuyển tiền..."
+                    android:textSize="13sp"
+                    android:textColor="#253B55"
+                    android:textColorHint="#9AAABD"
+                    android:background="@null"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:maxLength="200"
+                    android:minLines="2"
+                    android:padding="12dp"/>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ĐẾM KÝ TỰ -->
+            <!-- LƯU Ý -->
             <TextView
-                android:id="@+id/txtDemKyTu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="end"
-                android:text="0/200"
-                android:textSize="11sp"
+                android:text="Lưu ý: Số tiền chuyển không được vượt quá số dư hiện tại của ví nguồn."
+                android:textSize="12sp"
                 android:textColor="#8999AD"
-                android:layout_marginTop="3dp"/>
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="3dp"/>
 
         </LinearLayout>
 
     </ScrollView>
 
-
-    <!-- 5. NÚT LƯU -->
+    <!-- NÚT CHUYỂN TIỀN -->
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnLuu"
+        android:id="@+id/btnChuyenTien"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="16dp"
-        android:text="Lưu"
+        android:text="Xác nhận chuyển tiền"
         android:textSize="14sp"
         android:textStyle="bold"
         android:textAllCaps="false"

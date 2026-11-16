@@ -43,6 +43,18 @@
             android:name=".activity.ThemGiaoDich"
             android:exported="false" />
         <activity
+            android:name=".activity.ChonDanhMuc"
+            android:exported="false" />
+        <activity
+            android:name=".activity.DanhSachGiaoDich"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChiTietGiaoDich"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChinhSuaSoDu"
+            android:exported="false" />
+        <activity
             android:name=".activity.ChonVi"
             android:exported="false" />
         <activity

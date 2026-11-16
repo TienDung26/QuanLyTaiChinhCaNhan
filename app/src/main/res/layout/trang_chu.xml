@@ -67,8 +67,11 @@
 
             <!-- 2. TỔNG SỐ DƯ -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardTongSoDu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="3dp"
                 app:cardBackgroundColor="#07875C"
@@ -178,14 +181,6 @@
                     android:textColor="#172B4D"
                     android:textSize="18sp"
                     android:textStyle="bold"/>
-
-                <TextView
-                    android:id="@+id/tvThangHienTai"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tháng này"
-                    android:textColor="#07875C"
-                    android:textSize="13sp"/>
             </LinearLayout>
 
             <LinearLayout
@@ -194,7 +189,9 @@
                 android:orientation="horizontal"
                 android:layout_marginBottom="18dp">
 
+                <!-- Card Tổng thu -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardTongThu"
                     android:layout_width="0dp"
                     android:layout_height="105dp"
                     android:layout_weight="1"
@@ -228,7 +225,9 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
+                <!-- Card Tổng chi -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardTongChi"
                     android:layout_width="0dp"
                     android:layout_height="105dp"
                     android:layout_weight="1"
