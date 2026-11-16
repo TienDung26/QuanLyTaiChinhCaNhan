@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/quenmatkhau"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Khôi phục mật khẩu"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:layout_marginBottom="32dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nhập email đã đăng ký"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
+    <EditText
+        android:id="@+id/etxtResetEmail"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Nhập email"
+        android:background="@android:drawable/editbox_background"
+        android:layout_marginBottom="16dp"
+        android:paddingHorizontal="16dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nhập mật khẩu mới"
+        android:textColor="#333333"
+        android:layout_marginBottom="8dp"/>
+    <EditText
+        android:id="@+id/etxtNewPass"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Nhập mật khẩu mới"
+        android:background="@android:drawable/editbox_background"
+        android:paddingHorizontal="16dp"
+        android:layout_marginBottom="16dp"/>
+    <Button
+        android:id="@+id/btnResetPass"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:backgroundTint="#2563EB"
+        android:text="Xác nhận đổi mật khẩu"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"/>
+    <Button
+        android:id="@+id/btnBackToLogin"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:backgroundTint="#2563EB"
+        android:text="Quay lại Đăng nhập"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"/>
+</LinearLayout>
