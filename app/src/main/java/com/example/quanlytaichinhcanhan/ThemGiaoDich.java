@@ -56,7 +56,7 @@ public class ThemGiaoDich extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(ThemGiaoDich.this, ChonVi.class);
-                launcher.launch(intent);
+                launcherChonVi.launch(intent);
             }
         });
         // Ngay default la today co the chon
