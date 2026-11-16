@@ -14,6 +14,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
+import androidx.activity.ViewTreeOnBackPressedDispatcherOwner;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -22,7 +23,7 @@ import com.example.quanlytaichinhcanhan.R;
 import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 
 public class ChinhSuaThongTin extends Fragment {
-    EditText edtFullName, edtEmail, edtPhone;
+    EditText edtFullName, edtEmail, edtPhone, edtNgaysinh;
     Button btnSave;
     ImageButton btnBack;
     int userId = -1;
@@ -35,6 +36,7 @@ public class ChinhSuaThongTin extends Fragment {
         edtFullName = view.findViewById(R.id.edtFullName);
         edtEmail = view.findViewById(R.id.edtEmail);
         edtPhone = view.findViewById(R.id.edtPhone);
+        edtNgaysinh = view.findViewById(R.id.edtNgaysinh);
         btnSave = view.findViewById(R.id.btnSave);
         btnBack = view.findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v->{
@@ -60,19 +62,26 @@ public class ChinhSuaThongTin extends Fragment {
         DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         // Giả sử bảng NGUOI_DUNG có các cột ho_ten, email, so_dien_thoai
-        Cursor cursor = db.rawQuery("SELECT ho_ten, email FROM NGUOI_DUNG WHERE nguoi_dung_id=?", new String[]{String.valueOf(userId)});
+        Cursor cursor = db.rawQuery("SELECT ho_ten, email, so_dien_thoai, ngay_sinh FROM NGUOI_DUNG WHERE nguoi_dung_id=?", new String[]{String.valueOf(userId)});
         if (cursor.moveToFirst()) {
             String name = cursor.getString(cursor.getColumnIndexOrThrow("ho_ten"));
             String email = cursor.getString(cursor.getColumnIndexOrThrow("email"));
+            String ngaysinh ="";
+            try{
+                ngaysinh = cursor.getString(cursor.getColumnIndexOrThrow("ngay_sinh"));
+            }catch (Exception e){
+                ngaysinh = "";
+            }
             String phone = "";
             try {
-                phone = cursor.getString(cursor.getColumnIndexOrThrow("so_dien_thoai"));
-            } catch (Exception e) {
-                phone = "";
+                cursor.getString(cursor.getColumnIndexOrThrow("so_dien_thoai"));
+            }catch (Exception e){
+                phone ="";
             }
             edtFullName.setText(name);
             edtEmail.setText(email);
             edtPhone.setText(phone);
+            edtNgaysinh.setText(ngaysinh);
         }
         cursor.close();
         db.close();
@@ -83,6 +92,7 @@ public class ChinhSuaThongTin extends Fragment {
         String newName = edtFullName.getText().toString().trim();
         String newEmail = edtEmail.getText().toString().trim();
         String newphone = edtPhone.getText().toString().trim();
+        String newNgaysinh = edtNgaysinh.getText().toString().trim();
         if (newName.isEmpty() || newEmail.isEmpty()) {
             Toast.makeText(requireContext(), "Vui lòng nhập đầy đủ thông tin!", Toast.LENGTH_SHORT).show();
             return;
@@ -95,6 +105,7 @@ public class ChinhSuaThongTin extends Fragment {
         values.put("ho_ten", newName);
         values.put("email", newEmail);
         values.put("so_dien_thoai", newphone);
+        values.put("ngay_sinh", newNgaysinh);
         int rows = db.update("NGUOI_DUNG", values, "nguoi_dung_id=?", new String[]{String.valueOf(userId)});
         db.close();
         dbHelper.close();
