@@ -1,5 +1,6 @@
 package com.example.quanlytaichinhcanhan.dialog;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.quanlytaichinhcanhan.R;
+import com.example.quanlytaichinhcanhan.activity.ThemGiaoDich;
 import com.example.quanlytaichinhcanhan.database.CategoryDao;
 import com.example.quanlytaichinhcanhan.model.Transaction;
 import com.example.quanlytaichinhcanhan.util.Utils;
@@ -61,9 +63,12 @@ public class TransactionDetailBottomSheet extends BottomSheetDialogFragment {
         ((TextView) v.findViewById(R.id.tvGhiChu))
                 .setText(t.ghiChu == null || t.ghiChu.isEmpty() ? "Không có" : t.ghiChu);
 
+        // Mở màn hình sửa giao dịch (ThemGiaoDich ở chế độ sửa)
         v.findViewById(R.id.btnSua).setOnClickListener(x -> {
-            Toast.makeText(requireContext(), "Chưa có màn hình sửa giao dịch",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(requireContext(), ThemGiaoDich.class);
+            intent.putExtra("GIAO_DICH_ID", (int) t.id);
+            startActivity(intent);
+            dismiss();   // đóng bottom sheet, màn hình danh mục tự tải lại ở onResume
         });
 
         v.findViewById(R.id.btnXoa).setOnClickListener(x ->
