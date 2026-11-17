@@ -12,7 +12,9 @@ import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
 import androidx.cardview.widget.CardView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -26,7 +28,9 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class TrangChu extends AppCompatActivity {
+
+public class TrangChu extends Fragment {
+    private View rootView;
 
     FloatingActionButton btnThemGiaoDich;
 
@@ -36,67 +40,48 @@ public class TrangChu extends AppCompatActivity {
     TextView tvTenNguoiDung, tvTongThu, tvTongChi;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.trang_chu);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        rootView = inflater.inflate(R.layout.trang_chu, container, false);
 
-        // Liên kết giao diện
-        btnThemGiaoDich = findViewById(R.id.btnThemGiaoDich);
+        btnThemGiaoDich = rootView.findViewById(R.id.btnThemGiaoDich);
+        cardTongSoDu = rootView.findViewById(R.id.cardTongSoDu);
 
-        cardTongSoDu = findViewById(R.id.cardTongSoDu);
+        tvTongSoDu = rootView.findViewById(R.id.tvTongSoDu);
+        tvTienMat = rootView.findViewById(R.id.tvTienMat);
+        tvNganHang = rootView.findViewById(R.id.tvNganHang);
+        tvTenNguoiDung = rootView.findViewById(R.id.tvTenNguoiDung);
 
-        tvTongSoDu = findViewById(R.id.tvTongSoDu);
-        tvTienMat = findViewById(R.id.tvTienMat);
-        tvNganHang = findViewById(R.id.tvNganHang);
-        tvTenNguoiDung = findViewById(R.id.tvTenNguoiDung);
+        tvTongThu = rootView.findViewById(R.id.tvTongThu);
+        tvTongChi = rootView.findViewById(R.id.tvTongChi);
 
-        tvTongThu = findViewById(R.id.tvTongThu);
-        tvTongChi = findViewById(R.id.tvTongChi);
+        cardTongThu = rootView.findViewById(R.id.cardTongThu);
+        cardTongChi = rootView.findViewById(R.id.cardTongChi);
 
-        cardTongThu = findViewById(R.id.cardTongThu);
-        cardTongChi = findViewById(R.id.cardTongChi);
-
-// Bấm thẻ tổng số dư để mở trang chỉnh sửa số dư
         cardTongSoDu.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    TrangChu.this,
-                    ChinhSuaSoDu.class
-            );
+            Intent intent = new Intent(requireContext(), ChinhSuaSoDu.class);
             startActivity(intent);
         });
 
-        // Nút thêm giao dịch
         btnThemGiaoDich.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    TrangChu.this,
-                    ThemGiaoDich.class
-            );
+            Intent intent = new Intent(requireContext(), ThemGiaoDich.class);
             startActivity(intent);
         });
 
-        // Xem tất cả giao dịch
-        TextView tvXemGiaoDich = findViewById(R.id.tvXemGiaoDich);
+        TextView tvXemGiaoDich = rootView.findViewById(R.id.tvXemGiaoDich);
+        tvXemGiaoDich.setOnClickListener(v -> moDanhSachGiaoDich(null));
 
-        tvXemGiaoDich.setOnClickListener(v -> {
-            moDanhSachGiaoDich(null);
-        });
+        cardTongThu.setOnClickListener(v -> moDanhSachGiaoDich("THU"));
+        cardTongChi.setOnClickListener(v -> moDanhSachGiaoDich("CHI"));
 
-        // Bấm tổng thu để xem giao dịch thu
-        cardTongThu.setOnClickListener(v -> {
-            moDanhSachGiaoDich("THU");
-        });
-
-        // Bấm tổng chi để xem giao dịch chi
-        cardTongChi.setOnClickListener(v -> {
-            moDanhSachGiaoDich("CHI");
-        });
+        return rootView;
     }
 
     // Mở danh sách giao dịch theo loại
     private void moDanhSachGiaoDich(String loai) {
 
         Intent intent = new Intent(
-                TrangChu.this,
+                	requireContext(),
                 DanhSachGiaoDich.class
         );
 
@@ -109,7 +94,7 @@ public class TrangChu extends AppCompatActivity {
 
     // Tự động tải lại dữ liệu khi quay về trang chủ
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
 
         loadWalletData();
@@ -120,122 +105,95 @@ public class TrangChu extends AppCompatActivity {
 
     // Lấy dữ liệu ví và người dùng
     private void loadWalletData() {
-
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             tvTenNguoiDung.setText("Người dùng");
             return;
         }
 
-        // Hiển thị tên người dùng
         String hoTen = user.getHoTen();
+        tvTenNguoiDung.setText(
+                hoTen != null && !hoTen.trim().isEmpty()
+                        ? hoTen : "Người dùng"
+        );
 
-        if (hoTen != null && !hoTen.trim().isEmpty()) {
-            tvTenNguoiDung.setText(hoTen);
-        } else {
-            tvTenNguoiDung.setText("Người dùng");
-        }
+        long tienMat = 0;
+        long taiKhoan = 0;
 
-        int nguoiDungId = user.getNguoiDungId();
-
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        DatabaseHelper helper = new DatabaseHelper(requireContext());
+        SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
-            // Công thức số dư:
-            // Số dư ban đầu + Thu - Chi - Chuyển đi + Chuyển đến
-            String sql =
-                    "SELECT " +
-                            "COALESCE(SUM(v.so_du_ban_dau), 0) " +
+            String sqlVi = "SELECT vi_id, loai_vi, so_du_ban_dau " +
+                    "FROM VI WHERE nguoi_dung_id=?";
 
-                            "+ COALESCE((SELECT SUM(g.so_tien) " +
-                            "FROM GIAO_DICH g " +
-                            "WHERE g.vi_id = v.vi_id " +
-                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                            "AND g.loai_giao_dich = 'THU'), 0) " +
-
-                            "- COALESCE((SELECT SUM(g.so_tien) " +
-                            "FROM GIAO_DICH g " +
-                            "WHERE g.vi_id = v.vi_id " +
-                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                            "AND g.loai_giao_dich = 'CHI'), 0) " +
-
-                            "- COALESCE((SELECT SUM(g.so_tien) " +
-                            "FROM GIAO_DICH g " +
-                            "WHERE g.vi_id = v.vi_id " +
-                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                            "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
-
-                            "+ COALESCE((SELECT SUM(g.so_tien) " +
-                            "FROM GIAO_DICH g " +
-                            "WHERE g.vi_dich_id = v.vi_id " +
-                            "AND g.nguoi_dung_id = v.nguoi_dung_id " +
-                            "AND g.loai_giao_dich = 'CHUYEN'), 0) " +
-
-                            "FROM VI v " +
-                            "WHERE v.nguoi_dung_id = ? " +
-                            "AND v.loai_vi = ? " +
-                            "AND v.da_an = 0";
-
-            // Lấy số dư tiền mặt
-            long tienMat = 0;
-
-            try (Cursor c1 = db.rawQuery(
-                    sql,
-                    new String[]{
-                            String.valueOf(nguoiDungId),
-                            "TIEN_MAT"
-                    }
+            try (Cursor vi = db.rawQuery(
+                    sqlVi,
+                    new String[]{String.valueOf(user.getNguoiDungId())}
             )) {
-                if (c1.moveToFirst()) {
-                    tienMat = c1.getLong(0);
+                while (vi.moveToNext()) {
+                    long viId = vi.getLong(0);
+                    String loaiVi = vi.getString(1);
+                    long soDu = vi.getLong(2);
+                    String maVi = String.valueOf(viId);
+
+                    String sqlGiaoDich =
+                            "SELECT COALESCE(SUM(CASE " +
+                                    "WHEN loai_giao_dich='THU' AND vi_id=? " +
+                                    "THEN so_tien-phi_giao_dich " +
+                                    "WHEN loai_giao_dich='CHI' AND vi_id=? " +
+                                    "THEN -so_tien-phi_giao_dich " +
+                                    "WHEN loai_giao_dich='CHUYEN' AND vi_id=? " +
+                                    "THEN -so_tien-phi_giao_dich " +
+                                    "WHEN loai_giao_dich='CHUYEN' AND vi_dich_id=? " +
+                                    "THEN so_tien " +
+                                    "ELSE 0 END),0) " +
+                                    "FROM GIAO_DICH WHERE nguoi_dung_id=? " +
+                                    "AND (vi_id=? OR vi_dich_id=?)";
+
+                    String[] args = {
+                            maVi, maVi, maVi, maVi,
+                            String.valueOf(user.getNguoiDungId()),
+                            maVi, maVi
+                    };
+
+                    try (Cursor giaoDich = db.rawQuery(sqlGiaoDich, args)) {
+                        if (giaoDich.moveToFirst()) {
+                            soDu += giaoDich.getLong(0);
+                        }
+                    }
+
+                    if ("TIEN_MAT".equals(loaiVi)) {
+                        tienMat += soDu;
+                    } else {
+                        taiKhoan += soDu;
+                    }
                 }
             }
 
-            // Lấy số dư ngân hàng
-            long nganHang = 0;
+            NumberFormat formatter =
+                    NumberFormat.getInstance(new Locale("vi", "VN"));
 
-            try (Cursor c2 = db.rawQuery(
-                    sql,
-                    new String[]{
-                            String.valueOf(nguoiDungId),
-                            "NGAN_HANG"
-                    }
-            )) {
-                if (c2.moveToFirst()) {
-                    nganHang = c2.getLong(0);
-                }
-            }
-
-            // Tính tổng số dư
-            long tongSoDu = tienMat + nganHang;
-
-            NumberFormat formatter = NumberFormat.getInstance(
-                    new Locale("vi", "VN")
-            );
-
-            // Hiển thị lên giao diện
             tvTienMat.setText(formatter.format(tienMat) + " đ");
-            tvNganHang.setText(formatter.format(nganHang) + " đ");
-            tvTongSoDu.setText(formatter.format(tongSoDu) + " đ");
+            tvNganHang.setText(formatter.format(taiKhoan) + " đ");
+            tvTongSoDu.setText(formatter.format(tienMat + taiKhoan) + " đ");
 
         } finally {
             db.close();
-            dbHelper.close();
+            helper.close();
         }
     }
-
     // Tính tổng thu và tổng chi trong tháng
     private void loadMonthlyTotals() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = 	new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             return;
         }
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = 	new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
@@ -293,22 +251,22 @@ public class TrangChu extends AppCompatActivity {
     // Hiển thị giao dịch gần đây
     private void loadRecentTransactions() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = 	new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             return;
         }
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = 	new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
             // Ẩn các dòng giao dịch cũ trước khi tải dữ liệu mới
-            LinearLayout layout1 = findViewById(R.id.layoutGiaoDich1);
-            LinearLayout layout2 = findViewById(R.id.layoutGiaoDich2);
+            LinearLayout layout1 = 	rootView.findViewById(R.id.layoutGiaoDich1);
+            LinearLayout layout2 = 	rootView.findViewById(R.id.layoutGiaoDich2);
 
-            View divider = findViewById(R.id.dividerGiaoDich);
-            TextView tvChuaCo = findViewById(R.id.tvChuaCoGiaoDich);
+            View divider = 	rootView.findViewById(R.id.dividerGiaoDich);
+            TextView tvChuaCo = 	rootView.findViewById(R.id.tvChuaCoGiaoDich);
 
             layout1.setVisibility(View.GONE);
             layout2.setVisibility(View.GONE);
@@ -447,19 +405,19 @@ public class TrangChu extends AppCompatActivity {
 
         if (viTri == 1) {
 
-            layout = findViewById(R.id.layoutGiaoDich1);
-            tvIcon = findViewById(R.id.tvIconGiaoDich1);
-            tvTen = findViewById(R.id.tvTenGiaoDich1);
-            tvThoiGian = findViewById(R.id.tvThoiGianGiaoDich1);
-            tvSoTien = findViewById(R.id.tvSoTienGiaoDich1);
+            layout = 	rootView.findViewById(R.id.layoutGiaoDich1);
+            tvIcon = 	rootView.findViewById(R.id.tvIconGiaoDich1);
+            tvTen = 	rootView.findViewById(R.id.tvTenGiaoDich1);
+            tvThoiGian = 	rootView.findViewById(R.id.tvThoiGianGiaoDich1);
+            tvSoTien = 	rootView.findViewById(R.id.tvSoTienGiaoDich1);
 
         } else {
 
-            layout = findViewById(R.id.layoutGiaoDich2);
-            tvIcon = findViewById(R.id.tvIconGiaoDich2);
-            tvTen = findViewById(R.id.tvTenGiaoDich2);
-            tvThoiGian = findViewById(R.id.tvThoiGianGiaoDich2);
-            tvSoTien = findViewById(R.id.tvSoTienGiaoDich2);
+            layout = 	rootView.findViewById(R.id.layoutGiaoDich2);
+            tvIcon = 	rootView.findViewById(R.id.tvIconGiaoDich2);
+            tvTen = 	rootView.findViewById(R.id.tvTenGiaoDich2);
+            tvThoiGian = 	rootView.findViewById(R.id.tvThoiGianGiaoDich2);
+            tvSoTien = 	rootView.findViewById(R.id.tvSoTienGiaoDich2);
         }
 
         // Hiển thị thông tin
@@ -489,7 +447,7 @@ public class TrangChu extends AppCompatActivity {
         // Bấm vào giao dịch để mở trang chi tiết
         layout.setOnClickListener(v -> {
             Intent intent = new Intent(
-                    TrangChu.this,
+                    	requireContext(),
                     ChiTietGiaoDich.class
             );
 
@@ -501,11 +459,11 @@ public class TrangChu extends AppCompatActivity {
     // Hiển thị ngân sách trong tháng hiện tại
     private void loadBudgetData() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = 	new SessionManager(requireContext()).getUserDetails();
 
-        LinearLayout layout1 = findViewById(R.id.layoutNganSach1);
-        LinearLayout layout2 = findViewById(R.id.layoutNganSach2);
-        TextView tvChuaCo = findViewById(R.id.tvChuaCoNganSach);
+        LinearLayout layout1 = 	rootView.findViewById(R.id.layoutNganSach1);
+        LinearLayout layout2 = 	rootView.findViewById(R.id.layoutNganSach2);
+        TextView tvChuaCo = 	rootView.findViewById(R.id.tvChuaCoNganSach);
 
         // Ẩn dữ liệu cũ trước khi tải
         layout1.setVisibility(View.GONE);
@@ -535,7 +493,7 @@ public class TrangChu extends AppCompatActivity {
                 Locale.getDefault()
         ).format(calendar.getTime());
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = 	new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
@@ -630,20 +588,20 @@ public class TrangChu extends AppCompatActivity {
                     if (viTri == 0) {
 
                         layout = layout1;
-                        tvIcon = findViewById(R.id.tvIconNganSach1);
-                        tvTen = findViewById(R.id.tvTenNganSach1);
-                        tvTien = findViewById(R.id.tvTienNganSach1);
-                        tvPhanTram = findViewById(R.id.tvPhanTram1);
-                        progressBar = findViewById(R.id.pbNganSach1);
+                        tvIcon = 	rootView.findViewById(R.id.tvIconNganSach1);
+                        tvTen = 	rootView.findViewById(R.id.tvTenNganSach1);
+                        tvTien = 	rootView.findViewById(R.id.tvTienNganSach1);
+                        tvPhanTram = 	rootView.findViewById(R.id.tvPhanTram1);
+                        progressBar = 	rootView.findViewById(R.id.pbNganSach1);
 
                     } else {
 
                         layout = layout2;
-                        tvIcon = findViewById(R.id.tvIconNganSach2);
-                        tvTen = findViewById(R.id.tvTenNganSach2);
-                        tvTien = findViewById(R.id.tvTienNganSach2);
-                        tvPhanTram = findViewById(R.id.tvPhanTram2);
-                        progressBar = findViewById(R.id.pbNganSach2);
+                        tvIcon = 	rootView.findViewById(R.id.tvIconNganSach2);
+                        tvTen = 	rootView.findViewById(R.id.tvTenNganSach2);
+                        tvTien = 	rootView.findViewById(R.id.tvTienNganSach2);
+                        tvPhanTram = 	rootView.findViewById(R.id.tvPhanTram2);
+                        progressBar = 	rootView.findViewById(R.id.pbNganSach2);
                     }
 
                     // Hiển thị tên và biểu tượng danh mục
