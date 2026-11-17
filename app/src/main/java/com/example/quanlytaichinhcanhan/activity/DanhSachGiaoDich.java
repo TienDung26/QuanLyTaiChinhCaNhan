@@ -69,7 +69,12 @@ public class DanhSachGiaoDich extends AppCompatActivity {
 
         String sql =
                 "SELECT g.giao_dich_id, g.so_tien, g.loai_giao_dich, " +
-                        "g.ngay_tao, dm.ten_danh_muc, dm.bieu_tuong, v.ten_vi " +
+                        "g.ngay_tao, dm.ten_danh_muc, dm.bieu_tuong, " +
+                        "CASE " +
+                        "WHEN v.loai_vi = 'TIEN_MAT' THEN 'Tiền mặt' " +
+                        "WHEN v.loai_vi = 'NGAN_HANG' THEN 'Ngân hàng' " +
+                        "ELSE 'Ví khác' " +
+                        "END " +
                         "FROM GIAO_DICH g " +
                         "LEFT JOIN DANH_MUC dm ON g.danh_muc_id = dm.danh_muc_id " +
                         "AND g.nguoi_dung_id = dm.nguoi_dung_id " +

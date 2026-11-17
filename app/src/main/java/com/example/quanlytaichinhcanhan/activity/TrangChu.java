@@ -2,6 +2,7 @@
 package com.example.quanlytaichinhcanhan.activity;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -9,6 +10,7 @@ import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -20,6 +22,8 @@ import com.example.quanlytaichinhcanhan.database.DatabaseHelper;
 import com.example.quanlytaichinhcanhan.model.NguoiDung;
 
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Locale;
 
 public class TrangChu extends AppCompatActivity {
@@ -52,7 +56,7 @@ public class TrangChu extends AppCompatActivity {
         cardTongThu = findViewById(R.id.cardTongThu);
         cardTongChi = findViewById(R.id.cardTongChi);
 
-        // Bấm thẻ tổng số dư để mở trang chuyển tiền
+// Bấm thẻ tổng số dư để mở trang chỉnh sửa số dư
         cardTongSoDu.setOnClickListener(v -> {
             Intent intent = new Intent(
                     TrangChu.this,
@@ -111,6 +115,7 @@ public class TrangChu extends AppCompatActivity {
         loadWalletData();
         loadMonthlyTotals();
         loadRecentTransactions();
+        loadBudgetData();
     }
 
     // Lấy dữ liệu ví và người dùng
@@ -330,7 +335,11 @@ public class TrangChu extends AppCompatActivity {
 
                             "g.so_tien, " +
                             "g.loai_giao_dich, " +
-                            "v.ten_vi " +
+                            "CASE " +
+                            "WHEN v.loai_vi = 'TIEN_MAT' THEN 'Tiền mặt' " +
+                            "WHEN v.loai_vi = 'NGAN_HANG' THEN 'Ngân hàng' " +
+                            "ELSE 'Ví khác' " +
+                            "END " +
 
                             "FROM GIAO_DICH g " +
 
@@ -487,5 +496,220 @@ public class TrangChu extends AppCompatActivity {
             intent.putExtra("GIAO_DICH_ID", giaoDichId);
             startActivity(intent);
         });
+    }
+
+    // Hiển thị ngân sách trong tháng hiện tại
+    private void loadBudgetData() {
+
+        NguoiDung user = new SessionManager(this).getUserDetails();
+
+        LinearLayout layout1 = findViewById(R.id.layoutNganSach1);
+        LinearLayout layout2 = findViewById(R.id.layoutNganSach2);
+        TextView tvChuaCo = findViewById(R.id.tvChuaCoNganSach);
+
+        // Ẩn dữ liệu cũ trước khi tải
+        layout1.setVisibility(View.GONE);
+        layout2.setVisibility(View.GONE);
+        tvChuaCo.setVisibility(View.GONE);
+
+        if (user == null) {
+            tvChuaCo.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        // Lấy ngày đầu tháng và cuối tháng hiện tại
+        Calendar calendar = Calendar.getInstance();
+
+        calendar.set(Calendar.DAY_OF_MONTH, 1);
+
+        String ngayDauThang = new SimpleDateFormat(
+                "yyyy-MM-dd",
+                Locale.getDefault()
+        ).format(calendar.getTime());
+
+        calendar.set(Calendar.DAY_OF_MONTH,
+                calendar.getActualMaximum(Calendar.DAY_OF_MONTH));
+
+        String ngayCuoiThang = new SimpleDateFormat(
+                "yyyy-MM-dd",
+                Locale.getDefault()
+        ).format(calendar.getTime());
+
+        DatabaseHelper helper = new DatabaseHelper(this);
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        try {
+
+            /*
+             * Lấy ngân sách đang có hiệu lực trong tháng hiện tại.
+             * Chỉ tính giao dịch CHI thuộc khoảng thời gian ngân sách
+             * giao với tháng hiện tại.
+             */
+            String sql =
+                    "SELECT " +
+                            "ns.ngan_sach_id, " +
+                            "dm.ten_danh_muc, " +
+                            "dm.bieu_tuong, " +
+                            "dm.mau_sac, " +
+                            "ns.han_muc, " +
+                            "ns.nguong_canh_bao, " +
+                            "ns.bat_canh_bao, " +
+
+                            "COALESCE(SUM(gd.so_tien), 0) AS da_chi " +
+
+                            "FROM NGAN_SACH ns " +
+
+                            "JOIN DANH_MUC dm " +
+                            "ON ns.danh_muc_id = dm.danh_muc_id " +
+                            "AND ns.nguoi_dung_id = dm.nguoi_dung_id " +
+
+                            "LEFT JOIN GIAO_DICH gd " +
+                            "ON gd.danh_muc_id = ns.danh_muc_id " +
+                            "AND gd.nguoi_dung_id = ns.nguoi_dung_id " +
+                            "AND gd.loai_giao_dich = 'CHI' " +
+
+                            "AND gd.ngay_giao_dich BETWEEN " +
+                            "MAX(ns.tu_ngay, ?) AND MIN(ns.den_ngay, ?) " +
+
+                            "WHERE ns.nguoi_dung_id = ? " +
+                            "AND ns.tu_ngay <= ? " +
+                            "AND ns.den_ngay >= ? " +
+
+                            "GROUP BY ns.ngan_sach_id " +
+                            "ORDER BY da_chi DESC " +
+                            "LIMIT 2";
+
+            try (Cursor cursor = db.rawQuery(
+                    sql,
+                    new String[]{
+                            ngayDauThang,
+                            ngayCuoiThang,
+                            String.valueOf(user.getNguoiDungId()),
+                            ngayCuoiThang,
+                            ngayDauThang
+                    }
+            )) {
+
+                int viTri = 0;
+
+                NumberFormat formatter = NumberFormat.getInstance(
+                        new Locale("vi", "VN")
+                );
+
+                while (cursor.moveToNext()) {
+
+                    String tenDanhMuc = cursor.getString(1);
+                    String bieuTuong = cursor.getString(2);
+                    String mauSac = cursor.getString(3);
+
+                    long hanMuc = cursor.getLong(4);
+                    int nguongCanhBao = cursor.getInt(5);
+                    int batCanhBao = cursor.getInt(6);
+
+                    long daChi = cursor.getLong(7);
+
+                    // Tránh chia cho 0
+                    if (hanMuc <= 0) {
+                        continue;
+                    }
+
+                    // Tính phần trăm đã sử dụng ngân sách
+                    int phanTram = (int) Math.round(
+                            (double) daChi * 100 / hanMuc
+                    );
+
+                    int tienDo = Math.min(phanTram, 100);
+
+                    LinearLayout layout;
+                    TextView tvIcon;
+                    TextView tvTen;
+                    TextView tvTien;
+                    TextView tvPhanTram;
+                    ProgressBar progressBar;
+
+                    if (viTri == 0) {
+
+                        layout = layout1;
+                        tvIcon = findViewById(R.id.tvIconNganSach1);
+                        tvTen = findViewById(R.id.tvTenNganSach1);
+                        tvTien = findViewById(R.id.tvTienNganSach1);
+                        tvPhanTram = findViewById(R.id.tvPhanTram1);
+                        progressBar = findViewById(R.id.pbNganSach1);
+
+                    } else {
+
+                        layout = layout2;
+                        tvIcon = findViewById(R.id.tvIconNganSach2);
+                        tvTen = findViewById(R.id.tvTenNganSach2);
+                        tvTien = findViewById(R.id.tvTienNganSach2);
+                        tvPhanTram = findViewById(R.id.tvPhanTram2);
+                        progressBar = findViewById(R.id.pbNganSach2);
+                    }
+
+                    // Hiển thị tên và biểu tượng danh mục
+                    tvIcon.setText(
+                            bieuTuong != null ? bieuTuong : "💰"
+                    );
+
+                    tvTen.setText(tenDanhMuc);
+
+                    // Hiển thị số tiền đã chi và hạn mức
+                    tvTien.setText(
+                            formatter.format(daChi) + " / " +
+                                    formatter.format(hanMuc) + " đ"
+                    );
+
+                    tvPhanTram.setText(phanTram + "%");
+
+                    // Cập nhật thanh tiến độ
+                    progressBar.setMax(100);
+                    progressBar.setProgress(tienDo);
+
+                    // Xác định màu cảnh báo
+                    int mau;
+
+                    if (phanTram >= 100) {
+                        // Đã vượt hoặc chạm hạn mức
+                        mau = Color.RED;
+
+                    } else if (batCanhBao == 1 &&
+                            phanTram >= nguongCanhBao) {
+
+                        // Đã đạt ngưỡng cảnh báo
+                        mau = Color.rgb(255, 152, 0);
+
+                    } else {
+                        // Ngân sách vẫn trong mức an toàn
+                        mau = Color.rgb(46, 125, 50);
+                    }
+
+                    progressBar.setProgressTintList(
+                            ColorStateList.valueOf(mau)
+                    );
+
+                    // Đổi màu biểu tượng nếu danh mục có màu
+                    if (mauSac != null && !mauSac.trim().isEmpty()) {
+                        try {
+                            tvIcon.setTextColor(Color.parseColor(mauSac));
+                        } catch (Exception e) {
+                            tvIcon.setTextColor(Color.BLACK);
+                        }
+                    }
+
+                    layout.setVisibility(View.VISIBLE);
+
+                    viTri++;
+                }
+
+                // Không có ngân sách thì hiển thị thông báo
+                if (viTri == 0) {
+                    tvChuaCo.setVisibility(View.VISIBLE);
+                }
+            }
+
+        } finally {
+            db.close();
+            helper.close();
+        }
     }
 }
