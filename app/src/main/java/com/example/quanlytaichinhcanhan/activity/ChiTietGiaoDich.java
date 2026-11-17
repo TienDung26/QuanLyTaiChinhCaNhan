@@ -137,6 +137,10 @@ public class ChiTietGiaoDich extends AppCompatActivity {
             String loai = cursor.getString(1);
             String ngay = cursor.getString(2);
             String ghiChu = cursor.getString(3);
+            if (ghiChu != null && ghiChu.startsWith("PLAN_GOAL:")) {
+                btnSuaGiaoDich.setVisibility(android.view.View.GONE);
+                btnXoaGiaoDich.setVisibility(android.view.View.GONE);
+            }
             String danhMuc = cursor.getString(4);
             String tenVi = cursor.getString(5);
             String viDich = cursor.getString(6);

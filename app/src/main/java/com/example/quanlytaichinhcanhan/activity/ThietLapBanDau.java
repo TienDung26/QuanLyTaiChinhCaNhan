@@ -100,7 +100,7 @@ public class ThietLapBanDau extends AppCompatActivity {
             if(rowId != -1){
                 Toast.makeText(this, "Thiết lập ban đầu thành công!", Toast.LENGTH_SHORT).show();
                 //chuyển sang trang chủ
-                Intent intent = new Intent(ThietLapBanDau.this, TrangChu.class);
+                Intent intent = new Intent(ThietLapBanDau.this, HomeActivity.class);
                 intent.putExtra("NGUOI_DUNG_ID", nguoiDungId);
                 startActivity(intent);
                 finish();
