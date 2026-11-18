@@ -1,4 +1,3 @@
-
 package com.example.quanlytaichinhcanhan.activity;
 
 import android.content.Intent;
@@ -8,11 +7,13 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
 import android.view.View;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.cardview.widget.CardView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -26,7 +27,14 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class TrangChu extends AppCompatActivity {
+public class TrangChu extends Fragment {
+
+    private View rootView;
+
+    // Tìm View bên trong giao diện của Fragment
+    private <T extends View> T findViewById(int id) {
+        return rootView.findViewById(id);
+    }
 
     FloatingActionButton btnThemGiaoDich;
 
@@ -36,9 +44,16 @@ public class TrangChu extends AppCompatActivity {
     TextView tvTenNguoiDung, tvTongThu, tvTongChi;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.trang_chu);
+    public View onCreateView(
+            LayoutInflater inflater,
+            ViewGroup container,
+            Bundle savedInstanceState
+    ) {
+        rootView = inflater.inflate(
+                R.layout.trang_chu,
+                container,
+                false
+        );
 
         // Liên kết giao diện
         btnThemGiaoDich = findViewById(R.id.btnThemGiaoDich);
@@ -56,10 +71,10 @@ public class TrangChu extends AppCompatActivity {
         cardTongThu = findViewById(R.id.cardTongThu);
         cardTongChi = findViewById(R.id.cardTongChi);
 
-// Bấm thẻ tổng số dư để mở trang chỉnh sửa số dư
+        // Bấm thẻ tổng số dư để mở trang chỉnh sửa số dư
         cardTongSoDu.setOnClickListener(v -> {
             Intent intent = new Intent(
-                    TrangChu.this,
+                    requireContext(),
                     ChinhSuaSoDu.class
             );
             startActivity(intent);
@@ -68,7 +83,7 @@ public class TrangChu extends AppCompatActivity {
         // Nút thêm giao dịch
         btnThemGiaoDich.setOnClickListener(v -> {
             Intent intent = new Intent(
-                    TrangChu.this,
+                    requireContext(),
                     ThemGiaoDich.class
             );
             startActivity(intent);
@@ -90,13 +105,15 @@ public class TrangChu extends AppCompatActivity {
         cardTongChi.setOnClickListener(v -> {
             moDanhSachGiaoDich("CHI");
         });
+
+        return rootView;
     }
 
     // Mở danh sách giao dịch theo loại
     private void moDanhSachGiaoDich(String loai) {
 
         Intent intent = new Intent(
-                TrangChu.this,
+                requireContext(),
                 DanhSachGiaoDich.class
         );
 
@@ -109,7 +126,7 @@ public class TrangChu extends AppCompatActivity {
 
     // Tự động tải lại dữ liệu khi quay về trang chủ
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
 
         loadWalletData();
@@ -121,7 +138,7 @@ public class TrangChu extends AppCompatActivity {
     // Lấy dữ liệu ví và người dùng
     private void loadWalletData() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             tvTenNguoiDung.setText("Người dùng");
@@ -139,7 +156,7 @@ public class TrangChu extends AppCompatActivity {
 
         int nguoiDungId = user.getNguoiDungId();
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
+        DatabaseHelper dbHelper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         try {
@@ -229,13 +246,13 @@ public class TrangChu extends AppCompatActivity {
     // Tính tổng thu và tổng chi trong tháng
     private void loadMonthlyTotals() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             return;
         }
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
@@ -293,13 +310,13 @@ public class TrangChu extends AppCompatActivity {
     // Hiển thị giao dịch gần đây
     private void loadRecentTransactions() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         if (user == null) {
             return;
         }
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
@@ -489,7 +506,7 @@ public class TrangChu extends AppCompatActivity {
         // Bấm vào giao dịch để mở trang chi tiết
         layout.setOnClickListener(v -> {
             Intent intent = new Intent(
-                    TrangChu.this,
+                    requireContext(),
                     ChiTietGiaoDich.class
             );
 
@@ -501,7 +518,7 @@ public class TrangChu extends AppCompatActivity {
     // Hiển thị ngân sách trong tháng hiện tại
     private void loadBudgetData() {
 
-        NguoiDung user = new SessionManager(this).getUserDetails();
+        NguoiDung user = new SessionManager(requireContext()).getUserDetails();
 
         LinearLayout layout1 = findViewById(R.id.layoutNganSach1);
         LinearLayout layout2 = findViewById(R.id.layoutNganSach2);
@@ -535,7 +552,7 @@ public class TrangChu extends AppCompatActivity {
                 Locale.getDefault()
         ).format(calendar.getTime());
 
-        DatabaseHelper helper = new DatabaseHelper(this);
+        DatabaseHelper helper = new DatabaseHelper(requireContext());
         SQLiteDatabase db = helper.getReadableDatabase();
 
         try {
